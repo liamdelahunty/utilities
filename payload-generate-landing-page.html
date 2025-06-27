@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <title>Generate Landing Page</title>
+
+    <style>
+        li {padding-bottom: 0.3rem;}
+    </style>
+</head>
+<body>
+
+    <main role="main" class="container mb-5">
+
+        <div class="row">
+            <div class="col-7">
+
+                <h1>Generate a landing page</h1>
+
+                <p>[
+                    <a href="https://www.croneri.co.uk/" target="_blank">Croner-i</a> | 
+                    <a href="https://app.marketo.com/homepage/login" target="_blank">Marketo</a> | 
+                    <a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage/classic/MF40252A1" target="_blank">Payload</a> | 
+                    <a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage/ds/landingpagetemplate/6496?serverUrl=" target="_blank">Navigate Lite 2024 Sign up page</a> | 
+                    <a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage/ds/imagesandfiles/46826" target="_blank">Design Studio - Payload</a>
+                    ]
+                </p>
+
+                <form action="javascript:createMagic();">
+                
+                    <div class="mb-3">
+                        <label for="productNameInput">Product Name</label>
+                        <input id="productNameInput" class="form-control" type="text" placeholder="Product Name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="productCodeInput">Product Code</label>
+                        <input id="productCodeInput" class="form-control" type="text" placeholder="Product Code">
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="utmCampaignID">Pro UTM Campaign ID</label>
+                        <input id="utmCampaignID" class="form-control" type="text" placeholder="1xx" >
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="liteUtmCampaignID">Lite UTM Campaign ID</label>
+                        <input id="liteUtmCampaignID" class="form-control" type="text" placeholder="2xx" >
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="productLogoInput">Product Logo</label>
+                        <input id="productLogoInput" class="form-control" type="text" placeholder="productLogo">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="headlineInput">Headline</label>
+                        <input id="headlineInput" class="form-control" type="text" placeholder="Headline">
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="subheadInput">Sub Head</label>
+                        <input id="subheadInput" class="form-control" type="text" placeholder="Sub Head">
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="secondaryImageInput">Secondary Image (device)</label>
+                        <input id="secondaryImageInput" class="form-control" type="text" placeholder="Image" >
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="tertiaryImageInput">Tertiary Image (compare)</label>
+                        <input id="tertiaryImageInput" class="form-control" type="text" placeholder="Image" >
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="liteLinkInput">Lite Link</label>
+                        <input id="liteLinkInput" class="form-control" type="text" placeholder="Lite Link">
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="proLinkInput">Pro Link</label>
+                        <input id="proLinkInput" class="form-control" type="text" placeholder="Pro Link">
+                    </div>
+
+
+                     <div class="mb-3">
+                        <label for="mainTextInput">Main Text</label>
+                        <textarea id="mainTextInput" class="form-control" rows="3"></textarea>
+                    </div>
+
+                     <div class="mb-3">
+                        <label for="secondaryTextInput">Secondary Text</label>
+                        <textarea id="secondaryTextInput" class="form-control" rows="3"></textarea>
+                    </div>
+
+
+                     <div class="mb-3">
+                        <label for="tertiaryTextInput">Tertiary Text</label>
+                        <textarea id="tertiaryTextInput" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-lg btn-success" id="magicBtn" onclick="createMagic();" type="button">Convert!</button>
+
+                </form>
+            </div>
+            <div class="col-5">
+                <h2>Output:</h2>
+                <div id="error-container" class="alert alert-danger alert-dismissible fade hide" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <textarea id="results-container" class="form-control" rows="25"></textarea>
+            </div>
+        </div>
+
+    </main><!-- /.container -->
+
+
+    <script>
+
+        function createMagic(){
+
+            event.preventDefault(); // Prevent the form from submitting and reloading the page
+
+            console.clear();
+
+            var productNameInput = document.getElementById("productNameInput");
+            var productName = productNameInput.value.trim();
+
+            var productCodeInput = document.getElementById("productCodeInput");
+            var productCode = productCodeInput.value.trim();
+
+            var utmCampaignIDInput = document.getElementById("utmCampaignID");
+            var utmCampaignID = utmCampaignIDInput.value.trim();
+
+            var liteUtmCampaignIDInput = document.getElementById("liteUtmCampaignID");
+            var liteUtmCampaignID = liteUtmCampaignIDInput.value.trim();
+
+            var productLogoInput = document.getElementById("productLogoInput");
+            var productLogo = productLogoInput.value.trim();
+
+            var headlineInput = document.getElementById("headlineInput");
+            var headline = headlineInput.value.trim();
+
+            var subheadInput = document.getElementById("subheadInput");
+            var subhead = subheadInput.value.trim();
+
+            var secondaryImageInput = document.getElementById("secondaryImageInput");
+            var secondaryImage = secondaryImageInput.value.trim();
+
+            var tertiaryImageInput = document.getElementById("tertiaryImageInput");
+            var tertiaryImage = tertiaryImageInput.value.trim();
+
+            var liteLinkInput = document.getElementById("liteLinkInput");
+            var liteLink = liteLinkInput.value.trim();
+
+            var proLinkInput = document.getElementById("proLinkInput");
+            var proLink = proLinkInput.value.trim();
+
+            var mainTextInput = document.getElementById("mainTextInput");
+            var mainText = mainTextInput.value.trim();
+
+            var secondaryTextInput = document.getElementById("secondaryTextInput");
+            var secondaryText = secondaryTextInput.value.trim();
+
+            var tertiaryTextInput = document.getElementById("tertiaryTextInput");
+            var tertiaryText = tertiaryTextInput.value.trim();
+
+            const resultscontainer  = document.getElementById("results-container");
+            const errorcontainer    = document.getElementById("error-container");
+            // resubmit.
+            resultscontainer.innerHTML = "";
+
+            // clear errors for next time.
+            errorcontainer.innerHTML = "";
+            if (errorcontainer.classList.contains("show")){
+                errorcontainer.classList.remove("show");
+                errorcontainer.classList.add("hide");
+            }
+
+            if (typeof productName === "string" && productName.trim().length === 0) {
+                productName = "Navigate";
+            }
+
+            var rootFileName = productName.replace(/\s+/g, '-').toLowerCase();
+
+            if (typeof productLogo === "string" && productLogo.trim().length === 0) {
+                var productLogo = rootFileName + "-inverse-y64.png";
+                var productLogo472 = rootFileName + "-inverse-472.png";
+            }else{
+                var productLogo472 = productLogo;
+            }
+            
+            // Devices
+            if (typeof secondaryImage === "string" && secondaryImage.trim().length === 0) {
+                var secondaryImage = rootFileName + "-devices-" + productCode + ".png";
+                productLogo = rootFileName + "-inverse-y64.png";
+            }
+
+            // Compare
+            if (typeof tertiaryImage === "string" && tertiaryImage.trim().length === 0) {
+                var tertiaryImage = rootFileName + "-complete-lite.jpg";
+            }
+
+            console.log("rootFileName:" + rootFileName);
+            console.log("productName:" + productName);
+            console.log("productLogo:" + productLogo);
+            console.log("productLogo472:" + productLogo472);
+            console.log("tertiaryImage:" + tertiaryImage);
+            
+            let divmb3 = '<div class="mb-3">';
+            let closediv = '</div>';
+            
+            var logo = divmb3 + '<img src="https://pages.croner.co.uk/rs/463-YBC-525/images/' + productLogo472 +  '" alt="'* productName *'" class="img-responsive" />' + closediv;
+
+            let mainBody = "/*\n|--------------------------------------------------------------------------\n| Main body\n|--------------------------------------------------------------------------\n*/\n";
+            mainBody += '<div class="mb-3" style="margin-right:3rem;">\n<h2>';
+
+
+            resultscontainer.innerHTML = mainBody + "\n" /
+            + logo + "\n\n";
+            
+            console.log("LIAMLIAM, you are a God amongst men.");
+
+        }
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!-- 
+this is the original Marketo UTM generator -
+It has been superceeded by utm-generator.html
+-->
+<html>
+<head>
+<title></title>
+</head>
+<style type="text/css">
+.error
+{
+	border:1px solid #ff0000;
+}
+
+label
+{
+	padding-right:10px;
+}
+
+#result
+{
+	padding-top:20px;
+}
+
+#partner
+{
+display:none;
+}
+</style>
+
+<body>
+<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>	
+<script type="text/javascript">
+function isNumeric(str) {
+  if (typeof str != "string") return false // we only process strings!  
+  return !isNaN(str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
+         !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
+}
+
+function generate()
+{
+	$("#result").html("");
+	var finalURL=$("#url").val();
+	var pass=true;
+	var hasNoQS=false;
+	var activityType=$("#activity").val();
+	
+	var requiredFields=[];
+	var errorFields=[];
+	
+	
+	if (finalURL.indexOf('?')==-1)
+	{
+		hasNoQS=true;
+	}
+	
+	console.log(hasNoQS);
+	
+	$("select, input").removeClass("error");
+	
+	
+	switch (activityType)
+	{
+		case "":
+		requiredFields=["url","activity","utmCampaign","utmMedium","utmContent","utmSource"];
+		
+		for (var i=0;i<requiredFields.length;i++)
+		{
+			if ($("#"+requiredFields[i]).val()=="")
+			{
+				errorFields.push(requiredFields[i]);
+			}
+		}
+		break;
+		
+		case "Events":
+		requiredFields=["url","activity","utmCampaign","utmMedium","utmContent"];
+		
+		if ($("#utmMedium").val()=="partner")
+		{
+			requiredFields.push("partner");
+		}
+		
+		else
+		{
+			requiredFields.push("utmSource");
+		}
+		
+		for (var i=0;i<requiredFields.length;i++)
+		{
+			if ($("#"+requiredFields[i]).val()=="")
+			{
+				errorFields.push(requiredFields[i]);
+			}
+		}
+		break;
+		case "marketing":
+		requiredFields=["url","activity","utmCampaign","utmMedium","utmContent"];
+		
+		if ($("#utmMedium").val()=="partner")
+		{
+			requiredFields.push("partner");
+		}
+		
+		else
+		{
+			requiredFields.push("utmSource");
+		}
+		
+		for (var i=0;i<requiredFields.length;i++)
+		{
+			if ($("#"+requiredFields[i]).val()=="")
+			{
+				errorFields.push(requiredFields[i]);
+			}
+		}
+		break;
+	}
+	
+	if (!(isNumeric($("#utmCampaign").val())))
+	{
+	errorFields.push("utmCampaign");
+	}
+	
+	for(var i=0;i<errorFields.length;i++)
+	{
+		$("#"+errorFields[i]).addClass("error");
+		pass=false;
+	}
+	
+	
+	if (pass)
+	{
+		var genURL="";
+	
+		switch ($("#activity").val())
+		{
+			case "events":
+			if ($("#utmMedium").val()=="partner")
+			{
+				if (hasNoQS)
+				{
+				genURL=finalURL+"?utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+$("#utmMedium").val()+"&utm_source="+$("#partner").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			else{
+			genURL=finalURL+"&utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+$("#utmMedium").val()+"&utm_source="+$("#partner").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			}
+			
+			else
+			{
+			if (hasNoQS)
+			{
+				genURL=finalURL+"?utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+$("#utmMedium").val()+"&utm_source="+$("#utmSource").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			
+			else{
+			genURL=finalURL+"&utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+$("#utmMedium").val()+"&utm_source="+$("#utmSource").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			}
+			
+			break;
+			
+			case "marketing":
+			if ($("#utmMedium").val()=="partner")
+			{
+			if (hasNoQS)
+			{
+				genURL=finalURL+"?utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+encodeURIComponent($("#utmMedium").val())+"&utm_source="+$("#partner").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			
+			else{
+			genURL=finalURL+"&utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+encodeURIComponent($("#utmMedium").val())+"&utm_source="+$("#partner").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			}
+			
+			else
+			{
+				if (hasNoQS)
+				{
+				genURL=finalURL+"?utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+encodeURIComponent($("#utmMedium").val())+"&utm_source="+$("#utmSource").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			else{
+			genURL=finalURL+"&utm_campaign="+$("#utmCampaign").val()+"&utm_medium="+encodeURIComponent($("#utmMedium").val())+"&utm_source="+$("#utmSource").val()+"&utm_content="+encodeURIComponent($("#utmContent").val());
+			}
+			}
+			
+			break;
+		}
+		$("#clipboard").val(genURL);
+		//$("#result").html(genURL+"<br><br><button id='copy'>Copy to clipboard</button>");
+		$("#result").html(genURL);
+	}
+	
+	else
+	{
+		$("#result").html("Error(s) detected. Check fields highlighted in red.");
+	}
+}
+
+function generateUTMSource(value="")
+{		
+	var utmSourceOptions=[];
+	
+	if ($("#activity").val()=="events")
+	{
+		
+		utmSourceOptions=["event","email"];
+		
+		if (value=="organic")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["facebook","linkedin"];
+		}
+		
+		else if (value=="partner")
+		{
+			$("#partner").show();
+			$("#partner").attr("placeholder","Enter in partner value from Salesforce");
+			$("#utmSource").hide();
+		}
+
+else if (value=="paidmedia")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["facebook","instagram","linkedin"];
+		}
+
+else if (value=="website")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["accountancydaily","direct"];
+		}
+		
+		else
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["event","email"];
+		}
+	}
+	
+	else if ($("#activity").val()=="marketing")
+	{
+		if (value=="paidmedia")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["bing","facebook","google","instagram","linkedin","msn","solusemail","x"];
+		}
+		
+		else if (value=="campaign")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["email","events","sales"];
+		}
+
+		else if (value=="organic")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["facebook","linkedin","instagram","tiktok","x","youtube"];
+		}
+
+else if (value=="socialorganic")
+{
+$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["bing","facebook","google","instagram","linkedin","msn","x"];
+}
+		
+		else if (value=="website")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["accountancydaily","cipdhr-inform","compliance","humanresources","chat","direct","app.croner-i","library.croner-i","myviptaxteam"];
+		}
+
+else if (value=="print")
+		{
+			$("#partner").hide();
+			$("#utmSource").show();
+			utmSourceOptions=["leaftlet","PDF"];
+		}
+		
+		else if (value=="partner")
+		{
+			$("#partner").show();
+			$("#partner").attr("placeholder","Enter in partner value from Salesforce");
+			$("#utmSource").hide();
+		}
+	}
+
+	var options="<option value=''>Select from list</option>";
+
+	for(var i=0;i<utmSourceOptions.length;i++)
+	{
+		options+="<option value='"+utmSourceOptions[i]+"'>"+utmSourceOptions[i]+"</option>";
+		//console.log(options);
+	}	
+	
+	$("#utmSource").html(options);
+}
+
+function generateUTMMedium(value="")
+{
+	var utmMedium=[];
+
+	if (value=="events")
+	{
+		utmMedium=["campaign","leaflet","paidmedia","organic","partner","stand","website"];	
+	}
+	
+	else if (value=="marketing")
+	{
+		utmMedium=["campaign","paidmedia","website","partner","print","organic","socialorganic"];
+	}
+	
+	else if (value=="partner")
+	{
+		utmMedium=["campaign","website"];
+	}
+	
+	var utmMediumOptions=utmMedium;
+	
+
+	var options="<option value=''>Select from list</option>";
+
+	for(var i=0;i<utmMediumOptions.length;i++)
+	{
+		options+="<option value='"+utmMediumOptions[i]+"'>"+utmMediumOptions[i]+"</option>";
+		//console.log(options);
+	}	
+	
+	$("#utmMedium").html(options);	
+}
+
+
+$(document).ready(function()
+{
+	$("#generate").click(function(){
+	generate();
+	});
+	
+	$("#activity").change(function()
+	{
+		var value=$(this).val();
+		generateUTMMedium(value);
+		generateUTMSource();
+	});
+	
+	$("#utmMedium").change(function(){
+		var value=$(this).val();
+		generateUTMSource(value);
+		});
+	/*	
+	$("#copy").on('click',(function()
+	{
+		console.log("dasd");
+		var $temp = $("#result");
+  $("body").append($temp);
+  $temp.attr("contenteditable", true)
+       .html($(selector).html()).select()
+       .on("focus", function() { document.execCommand('selectAll',false,null); })
+       .focus();
+  document.execCommand("copy");
+  $temp.remove();
+	});*/
+});
+</script>
+<div style="width:600px;margin:0px auto;">
+<h1>Croner-i UTM Generator</h1>
+<p>Fill in the form below, starting from the top going downwards.</p>
+
+<p>Once all fields have been filled in, click on the "Generate URL" button for the values to be checked. If there are any issues picked up, please address before trying again.</p>
+
+<p>Once the URL has been generated, copy it entirely and place into the asset.</p>
+
+<table><tr><td class="lbl"><label for="url">URL</label></td><td class="field"><input type="text" name="url" id="url"></td></tr>
+<tr><td class="lbl"><label for="activity">What is the activity?</label></td><td class="field"><select id="activity"><option value="">Select from list</option><option value="marketing">marketing</option><option value="events">events</option></select></td></tr>
+<tr><td class="lbl"><label for="utmCampaign">Campaign/Webinar ID</label></td><td class="field"><input type"text" id="utmCampaign" placeholder="4 Digits only"></td></tr>
+<tr><td class="lbl"><label for="utmMedium">UTM Medium</label></td><td class="field"><select id="utmMedium"><option value="">Select from list</option></select></td></tr>
+<tr><td class="lbl"><label for="utmSource">UTM Source</label></td><td class="field"><input type="text" id="partner" placeholder="Enter in Salesforce User ID (Starting with 005)"><select id="utmSource"><option value="">Select from list</option></select></td></tr>
+<tr><td class="lbl"><label for="utmContent">UTM Content</label></td><td class="field"><input type="text" id="utmContent" placeholder="Description of CTA/Link"></td></tr>
+<tr><td class="lbl"></td><td class="field"><button id="generate">Generate UTM</button></td></tr>
+</table>
+
+<h2>Result</h2>
+<textarea id="result" style="width:100%"></textarea>
+<input type="hidden" id="clipboard">
+</div>
+</body>
+</html>

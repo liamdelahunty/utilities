@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+	<meta charset="UTF-8">
+	<title>Croner-i UTM Generator</title>
+	<!-- Bootstrap 5.3 CSS CDN -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<style>
+		.error {
+			border: 1px solid #ff0000;
+		}
+		#partner {
+			display: none;
+		}
+		/* Subtle highlight style for generated URL block */
+		#result.highlight {
+			border: 2px solid #0d6efd;
+			background-color: #e7f1ff;
+			transition: background-color 0.5s, border 0.5s;
+		}
+		/* Hide generated URL block by default */
+		#result-container {
+			display: none;
+		}
+	    /* Footer styles */
+        .footer a {
+            color: #777777;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #333333;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+	<main class="flex-shrink-0">
+	<div class="container my-5">
+		<h1 class="mb-4 text-center">Croner-i UTM Generator</h1>
+		<!-- Alert area above the form -->
+		<div id="domain-alert" class="alert alert-danger d-none"></div>
+		<!-- Generated URL, form and UTM parameters guide -->
+		<div class="row">
+			<!-- Left Column: Generated URL and Form -->
+			<div class="col-lg-8 col-md-12">
+				<!-- Result area that appears after generation -->
+				<div id="result-container" class="mb-3">
+					<label for="result"><strong>Generated URL</strong></label>
+					<textarea id="result" class="form-control" rows="3" readonly></textarea>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-bordered">
+						<tr>
+							<td><label for="url">URL</label></td>
+							<td>
+								<input type="text" id="url" class="form-control" placeholder="https://pages.croneri.co.uk/yourpage">
+							</td>
+						</tr>
+						<tr>
+							<td><label for="activity">Activity</label></td>
+							<td>
+								<select id="activity" class="form-select">
+									<option value="">Select</option>
+									<option value="marketing">marketing</option>
+									<option value="events">events</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td><label for="utmCampaign">Campaign/Webinar ID</label></td>
+							<td>
+								<input type="text" id="utmCampaign" class="form-control" placeholder="4 Digits only">
+							</td>
+						</tr>
+						<tr>
+							<td><label for="utmMedium">UTM Medium</label></td>
+							<td>
+								<select id="utmMedium" class="form-select">
+									<option value="">Select</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td><label for="utmSource">UTM Source</label></td>
+							<td>
+								<input type="text" id="partner" class="form-control" placeholder="Salesforce User ID (005...)">
+								<select id="utmSource" class="form-select mt-2">
+									<option value="">Select</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td><label for="utmContent">UTM Content</label></td>
+							<td>
+								<input type="text" id="utmContent" class="form-control" placeholder="CTA/Link description">
+							</td>
+						</tr>
+						<tr>
+							<td><label for="utmTerms">UTM Terms (Optional)</label></td>
+							<td>
+								<input type="text" id="utmTerms" class="form-control" placeholder="Optional: UTM Terms">
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<button id="generate" class="btn btn-primary w-100">Generate UTM</button>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<input type="hidden" id="clipboard">
+			</div>
+			<!-- Right Column: UTM Parameters Explanation -->
+			<div class="col-lg-4 col-md-12 mt-4 mt-lg-0">
+				<div class="card">
+					<div class="card-header">
+						UTM Parameters Guide
+					</div>
+					<div class="card-body">
+						<ul class="list-group list-group-flush">
+							<li class="list-group-item">
+								<strong>utm_campaign</strong>
+								<br>
+								Campaign/Webinar ID.
+							</li>
+							<li class="list-group-item">
+								<strong>utm_medium</strong>
+								<br>
+								Describes the medium (e.g., email, cpc, website).
+							</li>
+							<li class="list-group-item">
+								<strong>utm_source</strong>
+								<br>
+								Identifies the source or partner driving traffic.
+							</li>
+							<li class="list-group-item">
+								<strong>utm_content</strong>
+								<br>
+								Differentiates identical content within an ad (encoded).<br>
+								Hint - use the CTA
+							</li>
+							<li class="list-group-item">
+								<strong>utm_terms</strong>
+								<br>
+								Optional. Used for additional targeting or keywords (encoded).<br>
+								Hint - use the email subject
+							</li>
+						</ul>
+
+						<hr>
+						<p><b>External:</b></p>
+						<ul>
+							<li><a href="https://ga-dev-tools.google/campaign-url-builder/" target="_blank">Google Campaign URL Builder</a></li>
+							<li><a href="https://ga-dev-tools.google/ga4/campaign-url-builder/" target="_blank">Google GA4 Campaign URL Builder</a></li>
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</main>
+ <!-- Footer -->
+<footer class="footer mt-auto bg-light bg-gradient">
+    <div class="container mt-5 mb-3 text-center">
+    	<p>A Croner-i Digitial Growth production &#128578;</p>
+        <!-- <p>A <a href="sip:liam.delahunty@croneri.co.uk">Liam Delahunty</a> production &#128578;</p> -->
+    </div>
+</footer>  
+
+	<!-- Bootstrap 5.3 Bundle with Popper -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script>
+            // Check if string is numeric
+		function isNumeric(str) {
+			if (typeof str !== "string") return false;
+			return !isNaN(str) && !isNaN(parseFloat(str));
+		}
+    // Generate the UTM URL and check its validity
+		function generate() {
+        // Clear previous alert and result
+			const alertEl = document.getElementById("domain-alert");
+			alertEl.classList.add("d-none");
+			alertEl.textContent = "";
+			const resultEl = document.getElementById("result");
+			resultEl.value = "";
+
+			const finalURL = document.getElementById("url").value.trim();
+			let pass = true;
+			const hasNoQS = finalURL.indexOf('?') === -1;
+			const activityType = document.getElementById("activity").value;
+
+			let requiredFields = [];
+			const errorFields = [];
+
+        // Remove error class from all selects and inputs
+			document.querySelectorAll("select, input").forEach(el => el.classList.remove("error"));
+
+			switch (activityType) {
+			case "":
+				requiredFields = ["url", "activity", "utmCampaign", "utmMedium", "utmContent", "utmSource"];
+				break;
+			case "events":
+				requiredFields = ["url", "activity", "utmCampaign", "utmMedium", "utmContent"];
+				if (document.getElementById("utmMedium").value === "partner") {
+					requiredFields.push("partner");
+				} else {
+					requiredFields.push("utmSource");
+				}
+				break;
+			case "marketing":
+				requiredFields = ["url", "activity", "utmCampaign", "utmMedium", "utmContent"];
+				if (document.getElementById("utmMedium").value === "partner") {
+					requiredFields.push("partner");
+				} else {
+					requiredFields.push("utmSource");
+				}
+				break;
+			}
+
+			if (!isNumeric(document.getElementById("utmCampaign").value)) {
+				if (!requiredFields.includes("utmCampaign")) {
+					requiredFields.push("utmCampaign");
+				}
+			}
+
+        // Validate required fields
+			requiredFields.forEach(fieldId => {
+				const fieldEl = document.getElementById(fieldId);
+				if (fieldEl && fieldEl.value.trim() === "") {
+					errorFields.push(fieldId);
+					fieldEl.classList.add("error");
+					pass = false;
+				}
+			});
+
+			if (pass) {
+				let genURL = "";
+				if (activityType === "events") {
+					if (document.getElementById("utmMedium").value === "partner") {
+						if (hasNoQS) {
+							genURL = finalURL +
+							"?utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + document.getElementById("utmMedium").value +
+							"&utm_source=" + document.getElementById("partner").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						} else {
+							genURL = finalURL +
+							"&utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + document.getElementById("utmMedium").value +
+							"&utm_source=" + document.getElementById("partner").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						}
+					} else {
+						if (hasNoQS) {
+							genURL = finalURL +
+							"?utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + document.getElementById("utmMedium").value +
+							"&utm_source=" + document.getElementById("utmSource").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						} else {
+							genURL = finalURL +
+							"&utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + document.getElementById("utmMedium").value +
+							"&utm_source=" + document.getElementById("utmSource").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						}
+					}
+				} else if (activityType === "marketing") {
+					if (document.getElementById("utmMedium").value === "partner") {
+						if (hasNoQS) {
+							genURL = finalURL +
+							"?utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + encodeURIComponent(document.getElementById("utmMedium").value) +
+							"&utm_source=" + document.getElementById("partner").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						} else {
+							genURL = finalURL +
+							"&utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + encodeURIComponent(document.getElementById("utmMedium").value) +
+							"&utm_source=" + document.getElementById("partner").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						}
+					} else {
+						if (hasNoQS) {
+							genURL = finalURL +
+							"?utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + encodeURIComponent(document.getElementById("utmMedium").value) +
+							"&utm_source=" + document.getElementById("utmSource").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						} else {
+							genURL = finalURL +
+							"&utm_campaign=" + document.getElementById("utmCampaign").value +
+							"&utm_medium=" + encodeURIComponent(document.getElementById("utmMedium").value) +
+							"&utm_source=" + document.getElementById("utmSource").value +
+							"&utm_content=" + encodeURIComponent(document.getElementById("utmContent").value);
+						}
+					}
+				}
+
+            // Optionally add UTM Terms if provided
+				const utmTerms = document.getElementById("utmTerms").value.trim();
+				if (utmTerms !== "") {
+					genURL += "&utm_terms=" + encodeURIComponent(utmTerms);
+				}
+
+	            // Only perform domain restriction if the provided URL is pages.croner.co.uk
+				if (finalURL.includes("pages.croner.co.uk")) {
+					// Check for valid domai
+                    const validDomain = finalURL.includes("pages.croneri.co.uk") ||
+                    finalURL.includes("cipd.hr-inform.co.uk") ||
+                    finalURL.includes("pages.hr-inform.co.uk");
+					if (!validDomain) {
+						alertEl.textContent = "Warning: Link is to pages.croner.co.uk. Marketo URLs must be either pages.croneri.co.uk, cipd.hr-inform.co.uk, or pages.hr-inform.co.uk.";
+						alertEl.classList.remove("d-none");
+					}
+				}
+
+            // Validate that the final generated URL is syntactically valid
+				try {
+					new URL(genURL);
+				} catch (error) {
+					alertEl.textContent = "Warning: The generated URL is not valid.";
+					alertEl.classList.remove("d-none");
+					return;
+				}
+
+            // Show the generated URL block with a subtle highlight
+				const resultContainer = document.getElementById("result-container");
+				resultContainer.style.display = "block";
+				resultEl.value = genURL;
+				resultEl.classList.add("highlight");
+            // Remove the highlight after a short delay
+				setTimeout(() => {
+					resultEl.classList.remove("highlight");
+				}, 1500);
+
+				document.getElementById("clipboard").value = genURL;
+			} else {
+				resultEl.value = "Error(s) detected. Check fields highlighted in red.";
+				document.getElementById("result-container").style.display = "block";
+			}
+		}
+
+
+            // Generate UTM Source options based on activity and UTM Medium value
+		function generateUTMSource(value = "") {
+			const utmSourceOptions = [];
+			const activity = document.getElementById("activity").value;
+			const partnerEl = document.getElementById("partner");
+			const utmSourceEl = document.getElementById("utmSource");
+
+			if (activity === "events") {
+				utmSourceOptions.push("event", "email");
+				if (value === "organic") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "facebook", "instagram", "linkedin", "x", "youtube", "other");
+				} else if (value === "partner") {
+					partnerEl.style.display = "block";
+					partnerEl.placeholder = "Enter partner value from Salesforce";
+					utmSourceEl.style.display = "none";
+				} else if (value === "cpc") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "bing", "google");
+				} else if (value === "paidsocial") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "facebook", "instagram", "linkedin", "x", "youtube", "other");
+				} else if (value === "website") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "accountancydaily", "direct");
+				} else {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+				}
+			} else if (activity === "marketing") {
+				if (value === "cpc") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "bing", "google", "other");
+				} else if (value === "paidsocial") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "facebook", "instagram", "linkedin", "msn", "solusemail", "x", "youtube", "other");
+				} else if (value === "campaign") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "email", "events", "sales");
+				} else if (value === "organic") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "bing", "facebook", "google", "instagram", "linkedin", "tiktok", "x", "youtube", "other");
+				} else if (value === "socialorganic") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "bing", "facebook", "google", "instagram", "linkedin", "msn", "x", "youtube", "other");
+				} else if (value === "website") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "accountancydaily",  "chat", "cipdhr-inform", "compliance",  "app.croner-i", "learning.croneri.co.uk", "library.croner-i", "cronertaxwise", "direct", "humanresources",  "myviptaxteam");
+				} else if (value === "print") {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+					utmSourceOptions.splice(0, utmSourceOptions.length, "leaflet", "PDF");
+				} else if (value === "partner") {
+					partnerEl.style.display = "block";
+					partnerEl.placeholder = "Enter partner value from Salesforce";
+					utmSourceEl.style.display = "none";
+				} else {
+					partnerEl.style.display = "none";
+					utmSourceEl.style.display = "block";
+				}
+			}
+
+			let options = "<option value=''>Select from list</option>";
+			utmSourceOptions.forEach(option => {
+				options += `<option value="${option}">${option}</option>`;
+			});
+			utmSourceEl.innerHTML = options;
+		}
+
+            // Generate UTM Medium options based on activity selection
+		function generateUTMMedium() {
+			const utmMedium = [];
+			const activity = document.getElementById("activity").value;
+			if (activity === "events") {
+				utmMedium.push(
+					"campaign", "cpc", "leaflet", "organic", "paidsocial",  "partner", "stand", "website"
+				 );
+			} else if (activity === "marketing") {
+				utmMedium.push("campaign", "cpc", "organic", "paidsocial", "partner", "print", "socialorganic", "website");
+			}
+			let options = "<option value=''>Select from list</option>";
+			utmMedium.forEach(medium => {
+				options += `<option value="${medium}">${medium}</option>`;
+			});
+			document.getElementById("utmMedium").innerHTML = options;
+		}
+
+		window.addEventListener("DOMContentLoaded", () => {
+			document.getElementById("generate").addEventListener("click", generate);
+			document.getElementById("activity").addEventListener("change", () => {
+				generateUTMMedium();
+				generateUTMSource();
+			});
+			document.getElementById("utmMedium").addEventListener("change", function() {
+				generateUTMSource(this.value);
+			});
+		});
+	</script>
+</body>
+</html>

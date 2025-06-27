@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+    <title>Generate Event Code</title>
+
+    <style>
+        li {padding-bottom: 0.3rem;}
+    </style>
+</head>
+<body>
+
+    <main role="main" class="container">
+
+        <div class="row">
+            <div class="col-7">
+
+                <div id="error-container" class="alert alert-danger alert-dismissible fade hide" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <h1>Generate Event Code</h1>
+
+                <p>[
+                    <a href="https://www.croneri.co.uk/" target="ci">Croner-i</a> | 
+                    <a href="https://www.croneri.co.uk/events">Events</a>
+                    ]
+                </p>
+
+                <p>Use the <code>Console</code> to see HTML.</p>
+
+                <form action="javascript:eventCreate();">
+
+                    <div class="form-group">
+                        <label for="eventNameInput">Event Name</label>
+                        <input id="eventNameInput" class="form-control" type="text" placeholder="Event Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventImageInput">Image</label>
+                        <input id="eventImageInput" class="form-control" type="text" placeholder="Image" >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDateInput">Date <small>(YYYY-MM-DD HH:mm)</small></label>
+                        <input id="eventDateInput" class="form-control" type="text" placeholder="Date" >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventLinkInput">Link</label>
+                        <input id="eventLinkInput" class="form-control" type="text" placeholder="Link" >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="utmCampaignID">UTM Campaign ID</label>
+                        <input id="utmCampaignID" class="form-control" type="text" placeholder="ID" >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventTextInput">Text</label>
+                        <textarea id="eventTextInput" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-lg btn-success" id="eventBtn" onclick="eventCreate();" type="button">Event Me Up!</button>
+
+                </form>
+            </div>
+            <div class="col-5">
+                <h2>Process</h2>
+                <ol>
+                    <li>Rename the images to be yyyy-mm-dd-webinar-name.jpg|png. Follow the <a href="https://peninsulagrouponline-my.sharepoint.com/:x:/r/personal/liam_delahunty_croneri_co_uk/_layouts/15/Doc.aspx?sourcedoc=%7B5AF316E5-E8B8-430F-BAB8-5A35DD6C61D3%7D&file=utilities.xlsx&action=default&mobileredirect=true" target="_blank">SEO naming conventions</a></li>
+                    <li>Resize the images to be 472 x width.</li>
+                    <li><a href="https://tinypng.com/" target="_blank">TinyPng</a> the images to reduce file weight.</li>
+                    <li>Upload via "Events image upload placeholder" on https://www.croneri.co.uk/</li>
+                        <ul>
+                            <li>There's usually a new placeholder every couple of months</li>
+                        </ul>
+                    <li>Change the title to sentence case if necessary</li>
+                    <li>Event card:</li>
+                    <ul>
+                        <li>* Link image</li>
+                        <li>* Link title</li>
+                        <li>* Text</li>
+                        <li>* Date</li>
+                        <li>* Link button</li>
+                    </ul>
+                    <li>Order in reverse date order on the page.</li>
+                    <li>The link is renamed for any past event to "On Demand" using JavaScript</li>
+                    <li>At end of month create an archive for that month's events.</li>
+                    <li>Update the <a href="https://www.croneri.co.uk/sitemap" target="_blank">sitemap</a>.</li>
+                </ol>
+                <p><a href="https://onlinehtmleditor.dev/" target="_blank">https://onlinehtmleditor.dev/</a></p>
+            </div>
+        </div>
+
+        <div class="row mt-3 mb-5"><h2>Output:</h2><textarea id="results-container" class="form-control" rows="5"></textarea></div>
+
+    </main><!-- /.container -->
+
+
+    <script>
+
+        function eventCreate(){
+
+            console.clear();
+
+            let eventName       = document.getElementById("eventNameInput");
+            let eventNameParse  = eventName.value;
+
+            let eventImage      = document.getElementById("eventImageInput"); 
+            let eventImageParse = eventImage.value;
+
+            let eventDate       = document.getElementById("eventDateInput"); 
+            let eventDateParse  = Date.parse(eventDate.value);
+
+            let eventLink       = document.getElementById("eventLinkInput");
+            let eventLinkParse  = eventLink.value;
+
+            let utmCampaignID         = document.getElementById("utmCampaignID");
+            let utmCampaignIDParse    = utmCampaignID.value;
+
+            let eventText       = document.getElementById("eventTextInput");
+            let eventTextParse  = eventText.value;
+
+            const resultscontainer  = document.getElementById("results-container");
+            const errorcontainer    = document.getElementById("error-container");
+            // resubmit.
+            resultscontainer.innerHTML = "";
+
+            // clear errors for next time.
+            errorcontainer.innerHTML = "";
+            if (errorcontainer.classList.contains("show")){
+                errorcontainer.classList.remove("show");
+                errorcontainer.classList.add("hide");
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Titles - https://www.theguardian.com/guardian-observer-style-guide-t
+            |--------------------------------------------------------------------------
+            | Words in titles take initial caps except for:
+            | a, and, at, for, from, in, of, on, the, to 
+            | (except in initial position or after a colon): 
+            | A Tale of Two Cities
+            | Happy End of the World
+            | Shakespeare in Love
+            | Superman: The Early Years
+            | I’m in Love With the Girl on a Certain Manchester Megastore Checkout Desk
+            | etc.
+            */
+
+            // let eventTitle = eventNameParse.trim().replace(/\w\S*/g, function(txt){return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();});
+            
+            
+            // used to convert to title case. Now don't bother.
+            eventTitle = eventNameParse.trim();
+            if (eventTitle.length == 0){
+                eventTitle = "Event title";
+            }
+
+            if (eventDate.value == ""){
+                eventDateParse = new Date();
+                if (document.getElementById("errorMsg") === null){
+                    var errorMsg = document.createElement("p");
+                }
+                errorMsg.textContent = "Event date not given. Defaulting to today's date.";
+                errorMsg.className = "text-warning";
+                errorcontainer.classList.remove("hide");
+                errorcontainer.classList.add("show");
+                errorcontainer.classList.remove("alert-danger");
+                errorcontainer.classList.add("alert-warning");
+                errorcontainer.appendChild(errorMsg);
+            }else if (isNaN(new Date(eventDateParse))){
+
+                const months = {
+                    January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
+                    July: 6, August: 7, September: 8, October: 9, November: 10, December: 11
+                };
+
+                const [datePart, timePart] = String(eventDate.value).trim().split(' - ');
+                const dateParts = datePart.split(' ');
+                const dow = dateParts[0];
+                const day = parseInt(dateParts[1]);
+                const month = months[dateParts[2]];
+                const year = parseInt(dateParts[3]);
+                
+                let [hours, minutes] = timePart.split(':');
+                hours = parseInt(hours);
+                if (timePart.includes("pm") && hours !== 12) {
+                    hours += 12;
+                }
+                                
+                minutes = parseInt(minutes);
+                const date = new Date(year, month, day, hours, minutes);
+                
+                const yyyy = date.getFullYear();
+                const mm = String(date.getMonth() + 1).padStart(2, '0');
+                const dd = String(date.getDate()).padStart(2, '0');
+                const hh = String(date.getHours()).padStart(2, '0');
+                const min = String(date.getMinutes()).padStart(2, '0');
+
+                let formattedDate = `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+                eventDateParse = Date.parse(formattedDate);
+
+                if (isNaN(new Date(eventDateParse))){
+                    
+                    eventDateParse = new Date()
+                    if (document.getElementById("errorMsg") === null){
+                        var errorMsg = document.createElement("p");
+                    }
+                    errorMsg.textContent = "Event date invalid. Defaulting to today's date.";
+                    console.log("Event date invalid. Defaulting to today's date.");
+                    errorMsg.className = "text-error";
+                    errorcontainer.appendChild(errorMsg);
+                    errorcontainer.classList.remove("hide");
+                    errorcontainer.classList.add("show");
+                    errorcontainer.classList.add("mt-3");
+                    errorcontainer.classList.remove("alert-warning");
+                    errorcontainer.classList.add("alert-danger");
+                }
+            }else{
+
+                // JS will try to be helpful and change the input time by an hour during BST
+                var offset = new Date(eventDateParse).getTimezoneOffset();
+                if (offset != 0){ 
+                    console.log('It\'s summertime so we are adjusting the string date so JS doesn\'t take an hour away.');
+                    eventDateParse = new Date(eventDateParse).setTime(new Date(eventDateParse).getTime() + (60*60*1000));
+                    console.log("Adjusted date:" + eventDateParse);
+                }
+                errorcontainer.classList.remove("show");
+                errorcontainer.classList.remove("mt-3");
+                errorcontainer.classList.add("hide");
+            }
+
+            var compareDate = new Date(eventDateParse).toISOString().replace(/T/, ' ');
+            compareDate = compareDate.substring(0, compareDate.lastIndexOf(":"));
+            let timePart = compareDate.match(/\d\d:\d\d/);
+            
+            var compareScript = '<script>compareDates("' + compareDate + '");<\/script><noscript>Join Webinar<\/noscript>';
+            let prettyDate = new Date(eventDateParse).toLocaleDateString('en-en', { weekday:"long", year:"numeric", month:"long", day:"numeric"}) + " " + timePart;
+            
+            // convert date to yyyy-mm-dd for image
+            let ymd = new Date(eventDateParse).toISOString().split("T")[0];
+
+            // image file extension
+            let imgExt = eventImageParse.substring(eventImageParse.lastIndexOf('.')+1, eventImageParse.length) || eventImageParse;
+
+            // SEO filename
+            let seoPathName = eventNameParse.trim().toLowerCase().replace(/[\W_]+/g," ").replace(/\s+/g, '-');
+            console.log("seoPathName: '" + seoPathName + "'");
+
+            let newEventImage = ymd + "-" + seoPathName + "." + imgExt;
+
+            if (eventImageParse != "" && eventImageParse != newEventImage){
+                let imgMv = "mv '" + eventImageParse +"' " + newEventImage;
+                console.log(imgMv);
+
+                if (document.getElementById("errorMsg") === null){
+                    var errorMsg = document.createElement("textarea");
+                    errorMsg.classList.add("form-control");
+                }
+                errorMsg.textContent = "mv '" + eventImageParse +"' " + newEventImage;
+                errorcontainer.appendChild(errorMsg);
+                errorcontainer.classList.remove("hide");
+                errorcontainer.classList.add("show");
+            }
+            
+
+            if (eventLink.value){
+                var url = new URL(eventLinkParse); // globally scoped
+                if (utmCampaignID.value == ""){
+                    utmCampaignIDParse = url.searchParams.get("utm_campaign"); 
+                    utmCampaignID.value = utmCampaignIDParse;
+                    if (utmCampaignIDParse == ""){
+                        utmCampaignIDParse = "LIAMLIAM";
+                    }
+                }
+                var urlStr = url.href.split('?')[0];
+                var newEventLink = urlStr + "?utm_campaign=" + utmCampaignIDParse + "&utm_medium=website&utm_source=direct&utm_content=www-events";
+            }else{
+                var newEventLink = "https://www.croneri.co.uk/events/";
+            }
+
+            let comment = '<!-- ' + ymd + ' -->';
+            let coldiv = '<div class="col-md-6 col-lg-4 my-xs-3 my-sm-2 d-flex align-items-stretch">';
+            let card = '<div class="card">';
+            let cardLink = '<a href="' + newEventLink + '" target="_blank"><img class="card-img-top" src="https://www.croneri.co.uk/sites/default/files/inline-images/' + newEventImage + '" alt="' + eventTitle + '"></a>';
+            let cardBody = '<div class="card-body">';
+            let cardTitle = '<h3 class="card-title h5"><a href="' + newEventLink + '" target="_blank">' + eventTitle + '</a></h3>';
+            let cardText = '<p class="card-text">' + eventText.value + '</p>';
+            let cardDate = '<p class="card-text">' + prettyDate + '</p>';
+            let closediv = '</div>';
+            let cardButton = '<div class="align-self-start"><button class="gettingstartedlink border border-dark"><a href="' + newEventLink + '" target="_blank">' + compareScript + '</a></button></div>';
+
+            resultscontainer.innerHTML = comment + "\n\t" + coldiv + "\n\t" + card + "\n\t\t" + cardLink + "\n\t\t" + cardBody + "\n\t\t\t" + cardTitle + "\n\t\t\t" + cardText + "\n\t\t\t" + cardDate + "\n\t\t\t" + closediv + "\n\t\t" + cardButton + "\n\t" + closediv + "\n" + closediv;
+            
+            console.log("\n" + coldiv + "\n\t" + card + "\n\t\t" + cardLink + "\n\t\t" + cardBody + "\n\t\t\t" + cardTitle + "\n\t\t\t" + cardText + "\n\t\t\t" + cardDate + "\n\t\t\t" + closediv + "\n\t\t" + cardButton + "\n\t" + closediv + "\n" + closediv);
+
+        }
+
+    </script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+</body>
+</html>

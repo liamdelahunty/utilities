@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <title>Generate Landing Page</title>
+
+    <style>
+        li {padding-bottom: 0.3rem;}
+    </style>
+</head>
+<body>
+
+    <main role="main" class="container my-5">
+
+    	<h1 class="mb-3">Payload</h1>
+
+		<p class="mb-3">[
+			<a href="https://www.croneri.co.uk/" target="_blank">Croner-i</a> | 
+			<a href="https://app.marketo.com/homepage/login" target="_blank">Marketo</a> | 
+			<a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage/classic/MF40252A1" target="_blank">Payload</a> | 
+			<a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage/ds/landingpagetemplate/6496?serverUrl=" target="_blank">Navigate Lite 2024 Sign up page</a> | 
+			<a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage/ds/imagesandfiles/46826" target="_blank">Design Studio - Payload</a>
+		]
+		</p>
+
+		<form id="productForm">
+			<div class="mb-3">
+				<label for="productSelect" class="form-label">Select Product:</label>
+				<select id="productSelect" name="productSelect" class="form-select">
+					<option value="">--Select a Product--</option>
+				</select>
+			</div>
+			<div class="mb-3">
+				<label for="result" class="form-label">Pro:</label>
+				<textarea id="result" class="form-control" rows="10" onclick="this.select()"></textarea>
+			</div>
+			<div class="mb-3">
+				<label for="thankYouResult" class="form-label">Thank You Result:</label>
+				<textarea id="thankYouResult" class="form-control" rows="10" onclick="this.select()"></textarea>
+			</div>
+
+		</form>
+    </main>
+
+  <script>
+    const products = [
+		[1,"Navigate-HR","132","3564","232","3540",				"navigate-hr-inverse-y64.png",				"navigate-hr-132-devices.png",			"hr-pro-lite-comparison.png", 							"hr-lite-register.html"],
+		[2,"Navigate-Safety","133","3565","234","3541",			"navigate-safety-inverse-y64.png",			"navigate-safety-133-devices.png",			"navigate-safety-complete-lite.jpg", 				"safety-lite-register.html"],
+		[3,"Navigate-Care","134","3623","225","3337",			"navigate-care-inverse-y64.png",			"navigate-care-134-devices.png",			"navigate-care-complete-lite.jpg", 					"care-lite-register.html"],
+		[4,"Navigate-Chemicals","135","3566","259","3542",		"navigate-chemicals-inverse-y64.png",		"navigate-chemicals-135-devices.png",			"navigate-chemicals-complete-lite.jpg", 		"chemicals-lite-register.html"],
+		[5,"Navigate-Business","136","3567","230","3543",		"navigate-business-inverse-y64.png",		"navigate-business-136-devices.png",			"navigate-business-complete-lite.png", 			"business-lite-register.html"],
+		[6,"Navigate-Early Years","138","3568","239","3544",	"navigate-early-years-inverse-y64.png",		"navigate-early-years-138-devices.png",			"navigate-early-years-complete.jpg", 			"early-years-lite-register.html"],
+		[7,"Navigate-Environment","139","3569","257","3545",	"navigate-environment-inverse-472-64.png",	"navigate-environment-139-devices.png",			"navigate-environment-complete-lite.png", 		"environment-lite-register.html"],
+		[8,"Navigate-Trade","142","3570","242","3546",			"navigate-trade-inverse-y64.png",			"navigate-trade-142-devices.png",			"navigate-trade-complete-lite.png", 				"trade-lite-register.html"],
+		[9,"Navigate-Road Haulage","143","3571","256","3547",	"navigate-road haulage-inverse-472-62.png",	"navigate-road-haulage-143-devices.png",			"navigate-road-haulage-complete-lite.jpg", 	"road-haulage-lite-register.html"],
+		[10,"Navigate-Education","144","3572","258","3548",		"navigate-education-inverse-y64.png",		"navigate-education-144-devices.png",			"navigate-education-complete-lite.jpg", 		"education-lite-register.html"],
+		[11,"Navigate-Primary Care","154","3573","244","3549",	"navigate-primary-care-inverse-472-63.png",	"navigate-primary-care-154-devices.png",			"", 										"primary-care-lite-register.html"],
+		[12,"Navigate-Transport","181","3574","241","3550",		"navigate-transport-inverse-y64.png",		"navigate-transport-181-devices.png",			"navigate-transport-complete-lite.jpg",      	"transport-lite-register.html"]
+    ];
+
+    const productSelect = document.getElementById('productSelect');
+    const result = document.getElementById('result');
+    const thankYouResult = document.getElementById('thankYouResult');
+
+    // Populate the dropdown with product names
+    products.forEach(product => {
+      const option = document.createElement('option');
+      option.value = product[0]; // Row number
+      option.textContent = product[1]; // Product name
+      productSelect.appendChild(option);
+    });
+
+
+    const mb3 = 'class="mb-3"';
+    const divopen = '<div class="mb-3">';
+    const divclose = '</div>';
+
+    const commentopen =  '<!-- //-------------------------------------------------------------------------';
+    const commentclose = '--------------------------------------------------------------------------// -->';
+    const imgPath = '/rs/463-YBC-525/images/';
+
+// Handle selection change
+    productSelect.addEventListener('change', function() {
+    	const selectedRow = this.value;
+    	if (selectedRow) {
+		    const product = products.find(p => p[0] == selectedRow);
+		    const rowNumber = product[0];
+		    const productName = product[1];
+		    const productNameEncoded = encodeURI(productName);
+		    const productId = product[2];
+		    const proCampaignId = product[3];
+		    const liteId = product[4];
+		    const liteCampaignId = product[5];
+		    const proLogo = product[6];
+		    const devices = product[7];
+		    const compare = product[8];
+		    const liteUrl = product[9];
+		    const utmStuff = `?utm_campaign=${proCampaignId}&utm_medium=website&utm_source=direct&utm_content=${productNameEncoded}%20${proCampaignId}%20LP`;
+		    const bgImg = productName.toLowerCase().replace(/ /g, '-') + "-" + productId + "-lp.jpg";
+
+  			result.value = `${commentopen}
+Pro:
+${productName} | Croner-i (${proCampaignId})
+Lite:
+${productName} Lite | Croner-i (${liteCampaignId})
+background: https://pages.croneri.co.uk/rs/463-YBC-525/images/${bgImg}
+#1A2233	Croner-i Dark Navy
+#252E42	Croner-I Blue
+${commentclose}
+
+${divopen}<img src="${imgPath}${proLogo}" alt="${productName}"></a>${divclose}
+
+<div style="margin-right:6rem;">
+	<h1 class="mb-3" style="color:#e0d383; font-size:24px; font-weight:bold; line-height:3rem;">${productName}</h1>
+	<p ${mb3}></p>
+</div>
+
+
+${divopen}
+	<a href="https://uk.trustpilot.com/review/www.croneri.co.uk" target="_blank"><img src="https://pages.croneri.co.uk/rs/463-YBC-525/images/trustpilot-croneri.png" alt="Croner-i reviews on Trustpilot. Rated 4.8 / 5.0" height="86" width="188" /></a>
+	<p style="font-size: 12px;">Rated excellent: 4.8 stars</p>
+${divclose}
+
+
+${commentopen}
+| Devices
+${commentclose}
+
+${divopen}<a href="#heroForm"><img src="${imgPath}${devices}" alt="${devices}"></a>${divclose}
+<p><a href="#heroForm" class="btn btn-lg" style="display: block; margin: 0 auto; text-align: center; font-family: lora, times, serif; font-size: 16px; color: rgb(255, 255, 255); background-color: rgb(191, 13, 62);  text-transform: uppercase; border-radius: 0;">Get access today</a></p>
+
+
+<h2 class="mb-3">${productName} is here to support you with:</h2>
+<hr />
+
+<ul ${mb3}>
+	<li></li>
+</ul>
+
+<p class="mb-3">Built by the experts, for the experts, to give busy professionals like you a break. <a href="#heroForm"><b>Book a demo</b></a>  to see how we can benefit your business.</p>
+
+
+${commentopen}
+| Lite vs Pro
+${commentclose}
+
+<h3 ${mb3}>Not ready to book a demo?</h3>
+
+<p ${mb3}>Try our <b>free</b> ${productName} Lite platform today.</p>
+<p><a href="https://pages.croneri.co.uk/${liteUrl}${utmStuff}" target="_blank" class="btn btn-lg btn-primary" style="display: block; margin: 0 auto; text-align: center; border-radius: 0;">Register for ${productName} Lite now</a></p>
+
+<div><a href="https://pages.croneri.co.uk/${liteUrl}${utmStuff}" target="_blank"><img src="${imgPath}${compare}" alt="${compare}"></a></div>
+
+${commentopen}
+| Footer
+${commentclose}
+
+<div class="mb-3">
+	<a href="https://uk.trustpilot.com/review/www.croneri.co.uk" target="_blank"><img src="https://pages.croneri.co.uk/rs/463-YBC-525/images/Trustpilot-colour-Croneri.png" alt="Trustpilot-colour-Croneri.png" height="86" width="188" /></a>
+	<p style="font-size: 14px; color: #ffffff;">Rated excellent: 4.8 stars</p>
+</div>
+`; 
+// end result
+
+thankYouResult.value = `${commentopen}
+Pro:
+Thank you. ${productName} | Croner-i (${proCampaignId})
+Lite:
+Thank you. ${productName} Lite | Croner-i (${liteCampaignId})
+background: https://pages.croneri.co.uk/rs/463-YBC-525/images/${bgImg}
+#1A2233	Croner-i Dark Navy
+#252E42	Croner-I Blue
+${commentclose}
+
+${divopen}<img src="${imgPath}${proLogo}" alt="${productName}"></a>${divclose}
+
+<div style="margin-right:6rem;">
+	<h1 class="mb-3" style="color:#e0d383;">Thank you</h1>
+	<p ${mb3}>One of our team will be in touch with you shortly.</p>
+</div>
+
+
+${divopen}
+	<a href="https://uk.trustpilot.com/review/www.croneri.co.uk" target="_blank"><img src="https://pages.croneri.co.uk/rs/463-YBC-525/images/trustpilot-croneri.png" alt="Croner-i reviews on Trustpilot. Rated 4.8 / 5.0" height="86" width="188" /></a>
+	<p style="font-size: 12px;">Rated excellent: 4.8 stars</p>
+${divclose}
+
+
+${commentopen}
+| Footer
+${commentclose}
+
+<div class="mb-3">
+	<a href="https://uk.trustpilot.com/review/www.croneri.co.uk" target="_blank"><img src="https://pages.croneri.co.uk/rs/463-YBC-525/images/Trustpilot-colour-Croneri.png" alt="Trustpilot-colour-Croneri.png" height="86" width="188" /></a>
+	<p style="font-size: 14px; color: #ffffff;">Rated excellent: 4.8 stars</p>
+</div>
+
+`; 
+// end liveResult
+
+
+
+    	} else {
+    		result.value = '';
+    	}
+    });
+  </script>
+
+</body>
+</html>

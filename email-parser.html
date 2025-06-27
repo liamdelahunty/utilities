@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email Parser</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Email parser for form testing</h1>
+
+        <p>Input format is from <a href="https://app.simplelogin.io/dashboard/" target="_blank">simplelogin.io</a>: 
+            <code>firstname_lastnameNumber@simplelogin.com</code></p>
+
+        <div class="row mb-3 bg-warning">
+            <div class="col m-3">
+                <input type="text" class="form-control" id="emailInput" placeholder="Enter email" />
+            </div>
+            <div class="col-auto d-flex align-items-center justify-content-center">
+                <button class="btn btn-primary" onclick="parseEmail()">Parse Email</button>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" id="output1" placeholder="First Part" readonly />
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" id="output2" placeholder="Second Part" readonly />
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" id="output3" placeholder="Combined Parts" readonly />
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" id="output4" placeholder="Full Output" readonly />
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <textarea class="form-control" id="outputTextArea" rows="8" placeholder="All Outputs" readonly></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function parseEmail() {
+            const email = document.getElementById('emailInput').value;
+            const parts = email.split('@')[0].split('_|\-');
+            const firstPart = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+            const secondPart = parts[1].replace(/\d+/g, '').charAt(0).toUpperCase() + parts[1].replace(/\d+/g, '').slice(1);
+            const numberPart = parts[1].match(/\d+/g) ? parts[1].match(/\d+/g)[0] : '';
+            const combinedParts = firstPart + ' ' + secondPart;
+            const fullOutput = combinedParts + ' ' + numberPart;
+
+            document.getElementById('output1').value = firstPart;
+            document.getElementById('output2').value = secondPart;
+            document.getElementById('output3').value = combinedParts;
+            document.getElementById('output4').value = fullOutput;
+            document.getElementById('outputTextArea').value = 
+            firstPart + '\n' + 
+            secondPart + '\n' + 
+            email + '\n' + 
+            '0800 231 5199' + '\n' +
+            fullOutput + '\n' +
+            'TESTEXEC'
+        }
+    </script>
+</body>
+</html>

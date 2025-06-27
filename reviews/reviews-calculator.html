@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>5-Star Reviews Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Footer styles */
+        .footer a {
+            color: #777777;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #333333;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+
+<!-- Begin page content -->
+<main class="flex-shrink-0">
+    <div class="container mt-5">
+        <h1 class="text-center mb-3">5-Star Reviews Calculator</h1>
+        <div class="row">
+            <div class="col-lg-6 mb-3">
+                <form id="reviewForm" class="mt-4 col-8">
+                    <div class="mb-3">
+                        <label for="currentReviews" class="form-label">Current Number of Reviews</label>
+                        <input type="number" class="form-control" id="currentReviews" placeholder="Enter current number of reviews" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="currentScore" class="form-label">Current Score</label>
+                        <input type="number" step="0.01" class="form-control" id="currentScore" placeholder="Enter current score (e.g., 4.5)" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="targetScore" class="form-label">Target Score</label>
+                        <input type="number" step="0.01" class="form-control" id="targetScore" placeholder="Enter target score (e.g., 4.8)" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="calculateButton">Calculate</button>
+                </form>
+            </div>
+            
+            <div class="col-lg-6 ">
+                <p id="result"></p>
+            </div>
+        </div>
+   </div><!-- container -->
+</main>
+ <!-- Footer -->
+<footer class="footer mt-auto bg-light bg-gradient">
+    <div class="container mt-5 mb-3 text-center">
+        <p>A <a href="sip:liam.delahunty@croneri.co.uk">Liam Delahunty</a> production &#128578;</p>
+    </div>
+</footer>  
+
+
+    <!-- Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- Custom JavaScript -->
+<script>
+document.getElementById('calculateButton').addEventListener('click', function() {
+    const currentReviews = parseInt(document.getElementById('currentReviews').value);
+    const currentScore = parseFloat(document.getElementById('currentScore').value);
+    const targetScore = parseFloat(document.getElementById('targetScore').value);
+    const resultElement = document.getElementById('result');
+
+    // Input validation
+    if (isNaN(currentReviews) || isNaN(currentScore) || isNaN(targetScore)) {
+        resultElement.textContent = "Please fill in all fields with valid numbers.";
+        return;
+    }
+
+    if (targetScore < currentScore) {
+        resultElement.textContent = "Target score must be higher than the current score.";
+        return;
+    }
+
+    if (targetScore > 5) {
+        resultElement.textContent = "Target score cannot exceed 5.";
+        return;
+    }
+
+    // Correct formula
+    const totalWeight = currentReviews * currentScore;
+    const required5StarReviews = Math.ceil((targetScore * currentReviews - totalWeight) / (5 - targetScore));
+
+    // Format numbers to 2 decimal places
+    const formattedTotalWeight = totalWeight.toFixed(2);
+    const formattedTargetWeight = (targetScore * currentReviews).toFixed(2);
+    const formattedDifference = (targetScore * currentReviews - totalWeight).toFixed(2);
+    const formattedDenominator = (5 - targetScore).toFixed(2);
+
+    // Detailed explanation
+    const explanation = `
+        <div class="alert alert-success" role="alert">
+            You need approximately <strong>${required5StarReviews}</strong> more 5-star reviews to achieve a score of ${targetScore}.
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr><th colspan="2">Inputs</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Current Reviews:</td><td>${currentReviews}</td></tr>
+                <tr><td>Current Score:</td><td>${currentScore.toFixed(2)}</td></tr>
+                <tr><td>Target Score:</td><td>${targetScore.toFixed(2)}</td></tr>
+            </tbody>
+        </table>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr><th colspan="2">Step-by-Step Breakdown</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Current Reviews × Current Score</td>
+                    <td>${currentReviews} × ${currentScore.toFixed(2)} = ${formattedTotalWeight}</td>
+                </tr>
+                <tr>
+                    <td>Total Weight of Current Reviews</td>
+                    <td>${formattedTotalWeight}</td>
+                </tr>
+                <tr>
+                    <td>Target Weight</td>
+                    <td>${formattedTargetWeight}</td>
+                </tr>
+                <tr>
+                    <td>Difference to Achieve Target</td>
+                    <td>${formattedDifference}</td>
+                </tr>
+                <tr>
+                    <td>Denominator (5 - Target Score)</td>
+                    <td>${formattedDenominator}</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        Formula: ⌈(${targetScore.toFixed(2)} × ${currentReviews} - ${formattedTotalWeight}) ÷ ${formattedDenominator}⌉
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        Result: ⌈(${formattedDifference} ÷ ${formattedDenominator})⌉ = ${required5StarReviews}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    `;
+
+    resultElement.innerHTML = explanation;
+});
+</script>
+
+    
+</body>
+</html>
