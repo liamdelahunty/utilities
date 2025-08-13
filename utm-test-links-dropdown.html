@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generate UTM test links</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Footer styles */
+        .footer a {
+            color: #777777;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #333333;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Begin page content -->
+<main class="flex-shrink-0">
+    <div class="container">
+        <h1>Generate UTM test links</h1>
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="https://pages.croner.co.uk/rs/463-YBC-525/images/index.html">Utilities home</a></li>
+            </ol>
+        </nav>
+<div class="row mt-4">
+    <form id="marketingUrlForm">
+        <div class="mb-3">
+            <label for="urlSelect" class="form-label">Select Base URL</label>
+            <select class="form-select" id="urlSelect" required>
+                <optgroup label="www.croneri.co.uk">
+                    <option value="https://www.croneri.co.uk">www.croneri.co.uk</option>
+                    <option value="https://www.croneri.co.uk/cl/my-vip-accounting-specialists">my-vip-accounting-specialists</option>
+                    <option value="https://www.croneri.co.uk/cl/my-vip-tax-consultancy">my-vip-tax-consultancy</option>
+                    <option value="https://www.croneri.co.uk/cl/navigate-care-compliance">navigate-care-compliance</option>
+                    <option value="https://www.croneri.co.uk/cl/navigate-learning-accountancy-cpd">navigate-learning-accountancy-cpd</option>
+                    <option value="https://www.croneri.co.uk/cl/navigate-platform-taa">navigate-platform-taa</option>
+                    <option value="https://www.croneri.co.uk/cl/navigate-safety-compliance">navigate-safety-compliance</option>
+                    <option value="https://www.croneri.co.uk/cl/pay-and-reward">pay-and-reward</option>
+                    <option value="https://www.croneri.co.uk/our-story/croneri-ai">our-story/croneri-ai</option>
+                </optgroup>
+                <optgroup label="hr-inform.co.uk">
+                    <option value="https://www.hr-inform.co.uk">www.hr-inform.co.uk</option>
+                    <option value="https://cipd.hr-inform.co.uk">cipd.hr-inform.co.uk</option>
+                </optgroup>
+                <option value="https://app.croneri.co.uk">app.croneri.co.uk</option>
+                <option value="https://learning.croneri.co.uk">learning.croneri.co.uk</option>
+                <option value="https://library.croneri.co.uk">library.croneri.co.uk</option>
+                <option value="https://pages.croneri.co.uk">pages.croneri.co.uk</option>
+                <option value="https://uat--croneri.netlify.app">uat--croneri.netlify.app</option>
+                <option value="https://www.cronertaxwise.com">www.cronertaxwise.com</option>
+                <option value="https://www.myviptaxteam.com">www.myviptaxteam.com</option>
+                <optgroup label="Staging">
+                    <option value="https://corp.staging.ciltdint.co.uk">corp.staging.ciltdint.co.uk</option>
+                    <option value="https://ecpd-learning.staging.ciltdint.co.uk/">ecpd-learning.staging.ciltdint.co.uk/</option>
+                    <option value="https://myvip.staging.ciltdint.co.uk">myvip.staging.ciltdint.co.uk</option>
+                </optgroup>
+            </select>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="generateMatrix()">Generate Matrix</button>
+    </form>
+    <div id="outputContainer" class="mt-5" style="display: none;">
+        <h4>Source vs Medium Matrix</h4>
+        <div id="sourceMediumMatrixContainer" class="mb-4"></div>
+        <h4>All Fields Random Link</h4>
+        <div id="allFieldsRandomContainer" class="mb-4"></div>
+        <h4>Clickable Links</h4>
+        <ol id="clickableLinksContainer" class="mb-4"></ol>
+        <h4>Generated Links</h4>
+        <textarea id="generatedLinks" class="form-control mb-4" rows="10" readonly></textarea>
+        <h4>Generated Matrix Table</h4>
+        <div id="matrixTableContainer"></div>
+    </div>
+</div>
+
+
+<script>
+    function generateRandomNatoAlphabet() {
+        const natoAlphabet = [
+            "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
+            "juliett", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo",
+            "sierra", "tango", "uniform", "victor", "whiskey", "xray", "yankee", "zulu"
+        ];
+        return natoAlphabet[Math.floor(Math.random() * natoAlphabet.length)];
+    }
+
+    function generateRandomFromArray(array) {
+        return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function generateRandomString(length) {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return result;
+    }
+
+    function generateMatrix() {
+        const baseURL = document.getElementById('urlSelect').value;
+
+        // Define possible values for utm_source and utm_medium
+        const utmSources = ["google", "bing", "newsletter", "email", "facebook", "twitter", "linkedin", "youtube"];
+        const utmMediums = ["cpc", "banner", "email", "social", "referral", "affiliate", "organic", "display"];
+        const utmTerms = [
+            "spring-sale", "spring-promo", "spring-offer", "spring-special",
+            "summer-sale", "summer-promo", "summer-offer", "summer-special",
+            "autumn-sale", "autumn-promo", "autumn-offer", "autumn-special",
+            "winter-sale", "winter-promo", "winter-offer", "winter-special"
+            ];
+        // Additional parameters
+        const additionalParams = ["gclid", "fbclid", "msclkid", "utm_content", "utm_term"];
+
+        // Randomly assign properties for 10 URLs
+        const urls = [];
+        const generatedLinks = [];
+        const clickableLinks = [];
+        for (let i = 0; i < 10; i++) {
+            const utmCampaign = Math.floor(1000 + Math.random() * 9000).toString();
+            const utmSource = generateRandomFromArray(utmSources);
+            const utmMedium = generateRandomFromArray(utmMediums);
+
+            // Randomly select one from gclid, fbclid, msclkid to include
+            const uniqueParam = generateRandomFromArray(["gclid", "fbclid", "msclkid"]);
+            const uniqueValue = generateRandomNatoAlphabet();
+
+            // Randomly include utm_content and/or utm_term
+            const utmContent = Math.random() < 0.5 ? generateRandomNatoAlphabet() : null;
+            const utmTerm = Math.random() < 0.5 ? generateRandomNatoAlphabet() : null;
+
+            // Construct the URL object
+            const urlParams = {
+                utm_campaign: utmCampaign,
+                utm_source: utmSource,
+                utm_medium: utmMedium,
+                [uniqueParam]: uniqueValue,
+                ...(utmContent && { utm_content: utmContent }),
+                ...(utmTerm && { utm_term: utmTerm })
+            };
+
+            urls.push(urlParams);
+
+            // Construct the full URL
+            const params = new URLSearchParams(urlParams).toString();
+            const fullUrl = `${baseURL}?${params}`;
+            generatedLinks.push(fullUrl);
+            clickableLinks.push(`<li class="lh-lg"><a href="${fullUrl}" target="_blank">${fullUrl}</a></li>`);
+        }
+
+        // Generate the clickable links as a numbered list
+        document.getElementById("clickableLinksContainer").innerHTML = clickableLinks.join("");
+
+        // Populate the textarea with the generated plain links
+        document.getElementById("generatedLinks").value = generatedLinks.join("\n");
+
+        // Generate the matrix table
+        let tableHTML = '<table class="table table-bordered">';
+        tableHTML += `
+            <thead>
+                <tr>
+                    <th>URL #</th>
+                    <th>utm_campaign</th>
+                    <th>utm_source</th>
+                    <th>utm_medium</th>
+                    <th>gclid</th>
+                    <th>fbclid</th>
+                    <th>msclkid</th>
+                    <th>utm_content</th>
+                    <th>utm_term</th>
+                </tr>
+            </thead>
+            <tbody>
+        `;
+
+        urls.forEach((url, index) => {
+            tableHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${url.utm_campaign}</td>
+                    <td>${url.utm_source}</td>
+                    <td>${url.utm_medium}</td>
+                    <td>${url.gclid || ""}</td>
+                    <td>${url.fbclid || ""}</td>
+                    <td>${url.msclkid || ""}</td>
+                    <td>${url.utm_content || ""}</td>
+                    <td>${url.utm_term || ""}</td>
+                </tr>
+            `;
+        });
+
+        tableHTML += '</tbody></table>';
+        document.getElementById("matrixTableContainer").innerHTML = tableHTML;
+
+        // --- All fields random link section ---
+        // All possible fields, not just a subset, all filled
+        const allFieldsRandom = {
+            utm_source: generateRandomFromArray(utmSources),
+            utm_medium: generateRandomFromArray(utmMediums),
+            utm_campaign: Math.floor(1000 + Math.random() * 9000).toString(),
+            utm_term: generateRandomFromArray(utmTerms) + "-" + generateRandomString(4),
+            utm_content: generateRandomNatoAlphabet(),
+            gclid: generateRandomNatoAlphabet() + "-" + generateRandomString(2),
+            fbclid: generateRandomNatoAlphabet() + "-" + generateRandomString(2),
+            msclkid: generateRandomNatoAlphabet() + "-" + generateRandomString(2)
+        };
+        const allFieldsParams = new URLSearchParams(allFieldsRandom).toString();
+        const allFieldsUrl = `${baseURL}?${allFieldsParams}`;
+        document.getElementById("allFieldsRandomContainer").innerHTML =
+            `<a href="${allFieldsUrl}" target="_blank">${allFieldsUrl}</a><br>
+            <small>All UTM and click ID fields filled with random values</small>`;
+
+        // Show the output container
+        document.getElementById("outputContainer").style.display = "block";
+
+        generateSourceMediumMatrix();
+
+    }
+
+   function generateSourceMediumMatrix() {
+        const baseURL = document.getElementById('urlSelect').value;
+        const utmSources = [
+            "google", "bing", "newsletter", "email", "facebook", "twitter", "linkedin", "youtube"
+        ];
+        const utmMediums = [
+            "cpc", "banner", "email", "social", "referral", "affiliate", "organic", "display"
+        ];
+        // For random values
+        const natoAlphabet = [
+            "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
+            "juliett", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo",
+            "sierra", "tango", "uniform", "victor", "whiskey", "xray", "yankee", "zulu"
+        ];
+        function randomNato() {
+            return natoAlphabet[Math.floor(Math.random() * natoAlphabet.length)];
+        }
+        function randomString(length) {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return result;
+        }
+
+        let tableHTML = '<table class="table table-bordered align-middle">';
+        // Header row
+        tableHTML += '<thead><tr><th>Source \\ Medium</th>';
+        utmMediums.forEach(medium => {
+            tableHTML += `<th>${medium}</th>`;
+        });
+        tableHTML += '</tr></thead><tbody>';
+
+        utmSources.forEach(source => {
+            tableHTML += `<tr><th>${source}</th>`;
+            utmMediums.forEach(medium => {
+                let utm_campaign = Math.floor(1000 + Math.random() * 9000).toString();
+                let params = {
+                    utm_source: source,
+                    utm_medium: medium,
+                    utm_campaign: utm_campaign
+                };
+                // Add appropriate click id
+                if(source === "google" && medium === "cpc") params.gclid = randomNato() + "-" + randomString(2);
+                if(source === "bing" && medium === "cpc") params.msclkid = randomNato() + "-" + randomString(2);
+                if(source === "facebook") params.fbclid = randomNato() + "-" + randomString(2);
+                // Randomly add utm_content OR utm_term
+                if(Math.random() < 0.5) {
+                    params.utm_content = randomNato();
+                } else {
+                    params.utm_term = randomNato();
+                }
+                let queryString = new URLSearchParams(params).toString();
+                let url = `${baseURL}?${queryString}`;
+                tableHTML += `<td><a href="${url}" target="_blank">link</a></td>`;
+            });
+            tableHTML += '</tr>';
+        });
+        tableHTML += '</tbody></table>';
+        document.getElementById("sourceMediumMatrixContainer").innerHTML = tableHTML;
+    }
+
+
+</script>
+
+
+    </div><!-- container -->
+</main>
+ <!-- Footer -->
+    <footer class="footer mt-auto bg-light bg-gradient">
+        <div class="container mt-5 mb-3">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>CIL Core</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.croneri.co.uk/" target="_blank">Croner-i</a></li>
+                        <li><a href="https://app.croneri.co.uk/"  target="_blank">App</a></li>
+                        <li><a href="https://learning.croneri.co.uk/"  target="_blank">Learning</a></li>
+                        <li><a href="https://library.croneri.co.uk/"  target="_blank">Library</a></li>
+                        <li><a href="https://corp.staging.ciltdint.co.uk/"  target="_blank">www staging</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Other</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.hr-inform.co.uk/" target="_blank">HR-inform</a></li>
+                        <li><a href="https://www.cronertaxwise.com/" target="_blank">CronerTaxWise.com</a></li>
+                        <li><a href="https://www.myviptaxteam.com/" target="_blank">MyVipTaxTeam.com</a></li>
+                        <li><a href="https://myvip.staging.ciltdint.co.uk/" target="_blank">MyVIP staging</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>External</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/" target="_blank">GitHub.com</a></li>
+                        <li><a href="https://app.landbot.io/signin/" target="_blank">Landbot.io</a></li>
+                        <li><a href="https://app.marketo.com/homepage/login" target="_blank">Marketo.com</a></li>
+                        <ul><li><a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage" target="_blank">experience.adobe.com</a></li></ul>
+                        <li><a href="https://my.onetrust.com/s/login/" target="_blank">OneTrust</a></li>
+                        <li><a href="https://www.semrush.com/projects/" target="_blank">SEMrush.com</a></li>
+                        <li><a href="https://tinypng.com/" target="_blank">Tinypng.com</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Google</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://analytics.google.com/analytics/web/" target="_blank">Analytics</a></li>
+                        <li><a href="https://lookerstudio.google.com/navigation/reporting" target="_blank">Looker Studio</a></li>
+                        <li><a href="https://search.google.com/search-console?resource_id=https://pages.croneri.co.uk/" target="_blank">Search Console</a></li>
+                        <li><a href="https://tagmanager.google.com/#/home" target="_blank">TagManager</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

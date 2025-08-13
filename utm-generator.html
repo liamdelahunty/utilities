@@ -96,9 +96,9 @@
 							</td>
 						</tr>
 						<tr>
-							<td><label for="utmTerms">UTM Terms (Optional)</label></td>
+							<td><label for="utmTerm">UTM Term (Optional)</label></td>
 							<td>
-								<input type="text" id="utmTerms" class="form-control" placeholder="Optional: UTM Terms">
+								<input type="text" id="utmTerm" class="form-control" placeholder="Optional: UTM Term">
 							</td>
 						</tr>
 						<tr>
@@ -140,7 +140,7 @@
 								Hint - use the CTA
 							</li>
 							<li class="list-group-item">
-								<strong>utm_terms</strong>
+								<strong>utm_term</strong>
 								<br>
 								Optional. Used for additional targeting or keywords (encoded).<br>
 								Hint - use the email subject
@@ -298,10 +298,10 @@
 					}
 				}
 
-            // Optionally add UTM Terms if provided
-				const utmTerms = document.getElementById("utmTerms").value.trim();
-				if (utmTerms !== "") {
-					genURL += "&utm_terms=" + encodeURIComponent(utmTerms);
+            // Optionally add UTM Term if provided
+				const utmTerm = document.getElementById("utmTerm").value.trim();
+				if (utmTerm !== "") {
+					genURL += "&utm_term=" + encodeURIComponent(utmTerm);
 				}
 
 	            // Only perform domain restriction if the provided URL is pages.croner.co.uk

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Generator Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Demo fonts import (Hanuman, Figtree) -->
+  <link href="https://fonts.googleapis.com/css2?family=Hanuman:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    #email-preview {
+      border: 1px solid #ddd;
+      background: #f5f5f5;
+      min-height: 600px;
+      margin-top: 2rem;
+      padding: 0;
+      border-radius: 0.5rem;
+    }
+    .preview-content {
+      max-width: 600px;
+      margin: 1rem auto;
+      background: #fff;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      padding-top: 20px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .preview-logo img {
+      max-height: 40px;
+      display: block;
+    }
+    .preview-right-img img {
+      max-height: 40px;
+      display: block;
+    }
+    .preview-hero img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+    }
+    .preview-col-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      display: block;
+    }
+    .preview-btn {
+      margin: 0.5rem 0;
+    }
+    .preview-btn-small {
+      display: inline-block;
+      padding: 7px 18px !important;
+      color: #fff !important;
+      text-decoration: none !important;
+      border-radius: 4px;
+      font-family: Figtree, Arial, sans-serif;
+      font-size: 13px !important;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    /* Font defaults */
+    .preview-headline, h1, h2, h3 {
+      font-family: Hanuman, 'Arial Black', Arial, sans-serif !important;
+    }
+    .preview-content, .preview-content *:not(h1):not(h2):not(h3) {
+      font-family: Figtree, Arial, sans-serif !important;
+    }
+    .two-col-section-heading {
+      font-family: Hanuman, 'Arial Black', Arial, sans-serif;
+      font-size: 1.15em;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      background: none !important;
+      padding: 0;
+      border-radius: 0;
+    }
+    .one-col-section-heading {
+      font-family: Hanuman, 'Arial Black', Arial, sans-serif;
+      font-size: 1.10em;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      background: none !important;
+      padding: 0;
+      border-radius: 0;
+    }    
+    @media (max-width: 600px) {
+      .preview-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .preview-cols {
+        display: block !important;
+      }
+      .preview-col {
+        width: 100% !important;
+        display: block !important;
+        margin-bottom: 1rem;
+      }
+      .preview-col-img {
+        max-width: 100% !important;
+      }
+    }
+    /* Color input style */
+    .color-picker {
+      height: 2.2rem;
+      width: 3.5rem;
+      border: 1px solid #ccc;
+      border-radius: 0.3rem;
+      vertical-align: middle;
+      margin-left: 0.5rem;
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container py-5">
+  <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Utilities home</a></li>
+      </ol>
+  </nav>
+
+  <!-- UTM Variables Section -->
+  <div class="border rounded p-3 mb-4" style="background:#fafafd;">
+    <div class="d-flex align-items-center mb-2">
+      <h3 class="mb-0 me-2">Optional UTM Variables</h3>
+      <p class="mb-0">See <a href="https://pages.croner.co.uk/utmgenerator.html" target="_blank">UTM generator</a>.</p>
+    </div>
+    <div class="row g-2">
+      <div class="col-md-2">
+        <input type="text" class="form-control" name="utm_campaign" placeholder="utm_campaign">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" name="utm_medium" placeholder="utm_medium">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" name="utm_source" placeholder="utm_source">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" name="utm_content" placeholder="utm_content">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" name="utm_term" placeholder="utm_term">
+      </div>
+    </div>
+  </div>
+
+  <form id="emailForm" autocomplete="off">
+    <div class="two-col-section-heading mb-3">Logos</div>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Logo Image URL (Top Left)</label>
+        <input type="url" class="form-control" name="logoUrl" value="https://pages.croner.co.uk/rs/463-YBC-525/images/croner-i-logo-hanuman-400-100.png">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Logo Link URL</label>
+        <input type="url" class="form-control" name="logoLink" value="https://www.croneri.co.uk">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Top Right Image URL (optional)</label>
+      <input type="url" class="form-control" name="rightImgUrl" placeholder="https://placehold.co/300x250">
+    </div>
+    <hr>
+    <div class="two-col-section-heading mb-3">Hero</div>
+    <div class="mb-3">
+      <label class="form-label">Hero Image URL</label>
+      <input type="url" class="form-control" name="heroUrl" value="https://placehold.co/552x200?font=roboto?552x200">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Headline</label>
+      <input type="text" class="form-control" name="headline" value="Lorem Ipsum Dolor Sit Amet">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Main Body Text</label>
+      <textarea class="form-control" name="mainBody" rows="2">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue.</textarea>
+    </div>
+    <div class="row mb-3">
+      <div class="col">
+        <label class="form-label">First CTA Button Text</label>
+        <input type="text" class="form-control" name="cta1Text" value="Book a Demo">
+      </div>
+      <div class="col">
+        <label class="form-label">First CTA Button Link</label>
+        <input type="url" class="form-control" name="cta1Link" value="https://www.croneri.co.uk/book-a-demo">
+      </div>
+      <div class="col">
+        <label class="form-label">First Button Colour</label><br>
+        <input type="color" class="color-picker" name="btn1Colour" value="#35538b">
+        <span class="ms-2 align-middle text-muted">Default: #35538b rgb(53, 83, 139)</span>
+      </div>
+    </div>
+
+    <hr>
+    <div class="two-col-section-heading mb-3">Two Columns Section</div>
+    <div class="row mb-3">
+      <div class="col-md-8">
+        <label class="form-label">Subheadline (appears above columns)</label>
+        <input type="text" class="form-control" name="subheadline" value="Sed posuere consectetur est at lobortis">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Two Column Section Background Colour</label>
+        <input type="color" class="color-picker" name="twocolBgColour" value="#f8fafd">
+        <span class="ms-2 align-middle text-muted">Default: #f8fafd rgb(248, 250, 253)</span>
+      </div>
+    </div>
+    <hr>
+    <div class="row mb-3">
+      <div class="col-md-6 position-relative">
+        <!-- First column content -->
+        <div class="one-col-section-heading mb-3">First Column</div>
+        <label class="form-label">First Column Image URL</label>
+        <input type="url" class="form-control" name="col1Img" value="https://placehold.co/260x130/35538b/FFFFFF">
+        <label class="form-label mt-2">First Column Headline</label>
+        <input type="text" class="form-control" name="col1Headline" value="Cras justo odio">
+        <label class="form-label mt-2">First Column Text</label>
+        <textarea class="form-control" name="col1Text" rows="2">Praesent commodo cursus magna, vel scelerisque nisl consectetur et.</textarea>
+        <label class="form-label mt-2">Second CTA Button Text</label>
+        <input type="text" class="form-control" name="cta2Text" value="Request Pricing">
+        <label class="form-label mt-2">Second CTA Button Link</label>
+        <input type="url" class="form-control" name="cta2Link" value="https://www.croneri.co.uk/request-quote">
+        <label class="form-label mt-2">Second Button Colour</label>
+        <input type="color" class="color-picker" name="btn2Colour" value="#35538b">
+        <span class="ms-2 align-middle text-muted">Default: #35538b rgb(53, 83, 139)</span>
+        <!-- Vertical rule -->
+        <div class="vr d-none d-md-block" style="position:absolute; top:0; right:0; height:100%; width:1px; background:#212529;"></div>
+      </div>
+      <div class="col-md-6">
+        <!-- Second column content -->
+        <div class="one-col-section-heading mb-3">Second Column</div>
+        <label class="form-label">Second Column Image URL</label>
+        <input type="url" class="form-control" name="col2Img" value="https://placehold.co/260x130/FF4800/FFFFFF">
+        <label class="form-label mt-2">Second Column Headline</label>
+        <input type="text" class="form-control" name="col2Headline" value="Dapibus ac facilisis in">
+        <label class="form-label mt-2">Second Column Text</label>
+        <textarea class="form-control" name="col2Text" rows="2">Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</textarea>
+        <label class="form-label mt-2">Third CTA Button Text</label>
+        <input type="text" class="form-control" name="cta3Text" value="Book a Demo">
+        <label class="form-label mt-2">Third CTA Button Link</label>
+        <input type="url" class="form-control" name="cta3Link" value="https://www.croneri.co.uk/book-a-demo">
+        <label class="form-label mt-2">Third Button Colour</label>
+        <input type="color" class="color-picker" name="btn3Colour" value="#35538b">
+        <span class="ms-2 align-middle text-muted">Default: #35538b rgb(53, 83, 139)</span>
+      </div>
+    </div>
+    <hr>
+    <div class="row mb-3">
+      <div class="two-col-section-heading mb-3">Closing Section</div>
+      <div class="row">
+        <label class="form-label">Closing Text Block</label>
+        <textarea class="form-control" name="closeText" rows="2">Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</textarea>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label class="form-label  mt-2">Fourth CTA Button Text</label>
+          <input type="text" class="form-control" name="cta4Text" value="Request Pricing">
+        </div>
+        <div class="col">
+          <label class="form-label mt-2">Fourth CTA Button Link</label>
+          <input type="url" class="form-control" name="cta4Link" value="https://www.croneri.co.uk/request-quote">
+        </div>
+        <div class="col">
+          <label class="form-label mt-2">Fourth Button Colour</label><br>
+          <input type="color" class="color-picker" name="btn4Colour" value="#ff4800">
+          <span class="ms-2 align-middle text-muted">Default: #ff4800 rgb(255, 72, 0)</span>
+        </div>
+      </div>
+    </div>
+    <div class="border border-dark-subtle border-2 rounded p-3" style="background:#fafafd">
+      <button type="button" class="btn btn-primary" onclick="generateEmail()">Preview Email</button>
+      <button type="button" class="btn btn-outline-danger ms-2" onclick="downloadEmail()">Download HTML</button>
+    </div>
+  </form>
+
+  <div id="email-preview"></div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function buildUTM(url, utm) {
+  if (!url) return '';
+  if (!Object.values(utm).some(Boolean)) return url;
+  let [base, hash] = url.split('#');
+  let [main, query] = base.split('?');
+  let params = new URLSearchParams(query || '');
+  for (const k in utm) {
+    if (utm[k]) params.set(k, utm[k]);
+  }
+  let result = main + (params.toString() ? '?' + params.toString() : '') + (hash ? '#' + hash : '');
+  return result;
+}
+function escapeHTML(text) {
+  return text ? text.replace(/[&<>"']/g, function(m) {
+    return ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[m];
+  }) : '';
+}
+function getField(name) {
+  const el = document.querySelector(`[name="${name}"]`);
+  return el ? el.value.trim() : '';
+}
+function getUTM() {
+  return {
+    utm_campaign: getField('utm_campaign'),
+    utm_medium: getField('utm_medium'),
+    utm_source: getField('utm_source'),
+    utm_content: getField('utm_content'),
+    utm_term: getField('utm_term')
+  };
+}
+function getColour(name, fallback) {
+  let code = getField(name);
+  if (/^#[0-9a-fA-F]{6}$/.test(code)) return code;
+  if (/^[0-9a-fA-F]{6}$/.test(code)) return '#' + code;
+  return fallback;
+}
+function btnHtml(text, link, colour, small=false) {
+  if (!text) return '';
+  link = link || '#';
+  if(small) {
+    return `<a href="${escapeHTML(link)}" class="preview-btn-small" style="display:inline-block;padding:7px 18px;background:${colour};color:#fff;text-decoration:none;border-radius:4px;font-family:Figtree, Arial, sans-serif;font-size:13px;font-weight:600;" target="_blank">${escapeHTML(text)}</a>`;
+  }
+  return `<a href="${escapeHTML(link)}" style="display:inline-block;padding:12px 28px;background:${colour};color:#fff;text-decoration:none;border-radius:4px;font-family:Figtree, Arial, sans-serif;font-size:16px;font-weight:600;" target="_blank">${escapeHTML(text)}</a>`;
+}
+function slugify(text) {
+  return text.toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+function getDatePrefix() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  return `${yyyy}-${mm}-${dd}-`;
+}
+function generateEmail() {
+  // UTM object
+  const utm = getUTM();
+
+  const logoUrl = getField('logoUrl');
+  const logoLink = buildUTM(getField('logoLink'), utm);
+  const rightImgUrl = getField('rightImgUrl');
+  const heroUrl = getField('heroUrl');
+  const headline = getField('headline');
+  const mainBody = getField('mainBody');
+  const cta1Text = getField('cta1Text');
+  const cta1Link = buildUTM(getField('cta1Link'), utm);
+
+  const subheadline = getField('subheadline');
+  const twocolBgColour = getColour('twocolBgColour', '#f8fafd');
+  const col1Img = getField('col1Img');
+  const col1Headline = getField('col1Headline');
+  const col1Text = getField('col1Text');
+  const cta2Text = getField('cta2Text');
+  const cta2Link = buildUTM(getField('cta2Link'), utm);
+
+  const col2Img = getField('col2Img');
+  const col2Headline = getField('col2Headline');
+  const col2Text = getField('col2Text');
+  const cta3Text = getField('cta3Text');
+  const cta3Link = buildUTM(getField('cta3Link'), utm);
+
+  const closeText = getField('closeText');
+  const cta4Text = getField('cta4Text');
+  const cta4Link = buildUTM(getField('cta4Link'), utm);
+
+  const btn1Colour = getColour('btn1Colour', '#35538b');
+  const btn2Colour = getColour('btn2Colour', '#35538b');
+  const btn3Colour = getColour('btn3Colour', '#35538b');
+  const btn4Colour = getColour('btn4Colour', '#ff4800');
+
+  let html = `
+  <div class="preview-content" style="font-family:Figtree, Arial, sans-serif;font-size:16px;color:#222;">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:600px;margin:auto;">
+      <tr>
+        <td style="padding-top:20px;padding-left:24px;padding-right:24px;">
+          <div class="preview-header" style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;">
+            <div class="preview-logo">
+              ${logoUrl ? `<a href="${escapeHTML(logoLink||'#')}" target="_blank"><img src="${escapeHTML(logoUrl)}" alt="Logo" style="max-height:40px;display:block;"></a>` : ''}
+            </div>
+            <div class="preview-right-img">
+              ${rightImgUrl ? `<img src="${escapeHTML(rightImgUrl)}" alt="Top Right Image" style="max-height:40px;display:block;">` : ''}
+            </div>
+          </div>
+        </td>
+      </tr>
+      <!-- HERO SECTION -->
+      ${heroUrl ? `<tr><td class="preview-hero" style="padding:16px 24px 0 24px;"><img src="${escapeHTML(heroUrl)}" alt="Hero Image" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;"></td></tr>` : ''}
+      <tr>
+        <td style="padding:24px;">
+          ${headline ? `<h1 class="preview-headline" style="font-family:Hanuman, 'Arial Black', Arial, sans-serif;font-size:2em;font-weight:bold;margin:0 0 10px 0;">${escapeHTML(headline)}</h1>` : ''}
+          ${mainBody ? `<div style="margin-bottom:12px;">${escapeHTML(mainBody)}</div>` : ''}
+          ${btnHtml(cta1Text, cta1Link, btn1Colour)}
+        </td>
+      </tr>
+      <!-- TWO COLUMN SECTION -->
+      <tr>
+        <td style="padding:24px;background:${twocolBgColour};">
+          ${subheadline ? `<div class="two-col-section-heading" style="font-family:Hanuman, 'Arial Black', Arial, sans-serif;font-size:1.15em;font-weight:700;letter-spacing:.04em;background:none;padding:0;border-radius:0;margin-bottom:1rem;">${escapeHTML(subheadline)}</div>` : ''}
+          <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td class="preview-col" style="vertical-align:top;padding:12px 8px;width:50%">
+                ${col1Img ? `<img src="${escapeHTML(col1Img)}" alt="Col1 Img" class="preview-col-img" style="width:100%;max-width:100%;height:auto;object-fit:cover;margin-bottom:1rem;border-radius:8px;display:block;">` : ''}
+                ${col1Headline ? `<h3 style="font-family:Hanuman, 'Arial Black', Arial, sans-serif;font-size:1.1em;margin-bottom:8px;">${escapeHTML(col1Headline)}</h3>` : ''}
+                ${col1Text ? `<div style="margin-bottom:10px;">${escapeHTML(col1Text)}</div>` : ''}
+                ${btnHtml(cta2Text, cta2Link, btn2Colour, true)}
+              </td>
+              <td class="preview-col" style="vertical-align:top;padding:12px 8px;width:50%">
+                ${col2Img ? `<img src="${escapeHTML(col2Img)}" alt="Col2 Img" class="preview-col-img" style="width:100%;max-width:100%;height:auto;object-fit:cover;margin-bottom:1rem;border-radius:8px;display:block;">` : ''}
+                ${col2Headline ? `<h3 style="font-family:Hanuman, 'Arial Black', Arial, sans-serif;font-size:1.1em;margin-bottom:8px;">${escapeHTML(col2Headline)}</h3>` : ''}
+                ${col2Text ? `<div style="margin-bottom:10px;">${escapeHTML(col2Text)}</div>` : ''}
+                ${btnHtml(cta3Text, cta3Link, btn3Colour, true)}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <!-- CLOSING SECTION -->
+      <tr>
+        <td style="padding:24px;">
+          ${closeText ? `<div style="margin-bottom:12px;">${escapeHTML(closeText)}</div>` : ''}
+          ${btnHtml(cta4Text, cta4Link, btn4Colour)}
+        </td>
+      </tr>
+    </table>
+  </div>
+  `;
+
+  document.getElementById('email-preview').innerHTML = html;
+  window.generatedEmailHTML = html;
+  window.generatedEmailFilename = getDatePrefix() + (headline ? slugify(headline) + '.html' : 'email.html');
+}
+
+function downloadEmail() {
+  if (!window.generatedEmailHTML) {
+    generateEmail();
+  }
+  const filename = window.generatedEmailFilename || 'email.html';
+  const blob = new Blob([window.generatedEmailHTML], {type: 'text/html'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+window.onload = generateEmail;
+</script>
+</body>
+</html>

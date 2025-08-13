@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UTM NATO Testing Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; }
+    .nato-table td, .nato-table th {
+      vertical-align: middle;
+      word-break: break-all;
+    }
+    .custom-url-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <h1 class="mb-4">UTM NATO Testing Tool</h1>
+    <form id="utmForm" class="mb-4">
+      <div class="mb-3">
+        <label for="presetUrl" class="form-label">Choose a URL</label>
+        <select class="form-select" id="presetUrl" name="presetUrl" required>
+          <option value="custom">Custom URL...</option>
+          <option value="https://www.croneri.co.uk">www.croneri.co.uk</option>
+          <optgroup label="taa">
+            <option value="https://www.croneri.co.uk/accounting-firms">www.croneri.co.uk/accounting-firms</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/sole-practitioner">www.croneri.co.uk/tax-audit-accounting/sole-practitioner</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/small-firm">www.croneri.co.uk/tax-audit-accounting/small-firm</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/mid-tier">www.croneri.co.uk/tax-audit-accounting/mid-tier</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/large-firm">www.croneri.co.uk/tax-audit-accounting/large-firm</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection">www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection</option>
+            <option value="https://www.croneri.co.uk/finance-and-in-house-tax-teams">www.croneri.co.uk/finance-and-in-house-tax-teams</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/finance-team">www.croneri.co.uk/tax-audit-accounting/finance-team</option>
+            <option value="https://www.croneri.co.uk/tax-audit-accounting/corporate-tax">www.croneri.co.uk/tax-audit-accounting/corporate-tax</option>
+          </optgroup>
+          <optgroup label="hcc">
+            <option value="https://www.croneri.co.uk/health-and-safety">www.croneri.co.uk/health-and-safety</option>
+            <option value="https://www.croneri.co.uk/health-and-safety/navigate-safety">www.croneri.co.uk/health-and-safety/navigate-safety</option>
+            <option value="https://www.croneri.co.uk/health-and-safety/navigate-environment">www.croneri.co.uk/health-and-safety/navigate-environment</option>
+            <option value="https://www.croneri.co.uk/care">www.croneri.co.uk/care</option>
+            <option value="https://www.croneri.co.uk/compliance/navigate-care">www.croneri.co.uk/compliance/navigate-care</option>
+            <option value="https://www.croneri.co.uk/compliance/navigate-primary-care">www.croneri.co.uk/compliance/navigate-primary-care</option>
+            <option value="https://www.croneri.co.uk/compliance">www.croneri.co.uk/compliance</option>
+            <option value="https://www.croneri.co.uk/compliance/navigate-business">www.croneri.co.uk/compliance/navigate-business</option>
+            <option value="https://www.croneri.co.uk/compliance/navigate-trade">www.croneri.co.uk/compliance/navigate-trade</option>
+            <option value="https://www.croneri.co.uk/compliance/navigate-transport">www.croneri.co.uk/compliance/navigate-transport</option>
+            <option value="https://www.croneri.co.uk/compliance/navigate-road-haulage">www.croneri.co.uk/compliance/navigate-road-haulage</option>
+          </optgroup>
+          <optgroup label="/cl">
+            <option value="https://www.croneri.co.uk/cl/my-vip-accounting-specialists">my-vip-accounting-specialists</option>
+            <option value="https://www.croneri.co.uk/cl/my-vip-tax-consultancy">my-vip-tax-consultancy</option>
+            <option value="https://www.croneri.co.uk/cl/navigate-care-compliance">navigate-care-compliance</option>
+            <option value="https://www.croneri.co.uk/cl/navigate-learning-accountancy-cpd">navigate-learning-accountancy-cpd</option>
+            <option value="https://www.croneri.co.uk/cl/navigate-platform-taa">navigate-platform-taa</option>
+            <option value="https://www.croneri.co.uk/cl/navigate-safety-compliance">navigate-safety-compliance</option>
+            <option value="https://www.croneri.co.uk/cl/pay-and-reward">pay-and-reward</option>
+            <option value="https://www.croneri.co.uk/our-story/croneri-ai">our-story/croneri-ai</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="mb-3 custom-url-input" id="customUrlDiv">
+        <label for="customUrl" class="form-label">Custom URL</label>
+        <input type="url" class="form-control" id="customUrl" name="customUrl" placeholder="https://yourdomain.com">
+      </div>
+      <button type="submit" class="btn btn-primary">Generate Table</button>
+    </form>
+
+    <div id="utmTableDiv" style="display:none;">
+      <h2 class="mb-3">UTM NATO Table</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered nato-table align-middle" style="table-layout: fixed; width: 100%;">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 3%;">#</th>
+              <th style="width: 7%;">NATO</th>
+              <th style="width: 90%;">UTM URL</th>
+            </tr>
+          </thead>
+          <tbody id="utmTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap 5 JS (for dropdowns, etc., optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // NATO Alphabet 
+    const natoWords = [
+      "alpha", "bravo", "charlie", "delta", "echo",
+      "foxtrot", "golf", "hotel", "india", "juliett",
+      "kilo", "lima", "mike", "november", "oscar", 
+      "papa", "quebec", "romeo", "sierra", "tango", 
+      "uniform", "victor", "whiskey", "x-ray", 
+      "yankee", "zulu"
+    ];
+    // UTM parameters plus gclid
+    const utmParams = [
+      "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"
+    ];
+
+    // Show/hide custom URL input
+    document.getElementById('presetUrl').addEventListener('change', function() {
+      const customDiv = document.getElementById('customUrlDiv');
+      if (this.value === 'custom') {
+        customDiv.style.display = 'block';
+        document.getElementById('customUrl').required = true;
+      } else {
+        customDiv.style.display = 'none';
+        document.getElementById('customUrl').required = false;
+      }
+    });
+
+    // Handle form submission
+    document.getElementById('utmForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let baseUrl = document.getElementById('presetUrl').value;
+      if (baseUrl === 'custom') {
+        baseUrl = document.getElementById('customUrl').value.trim();
+        if (!baseUrl) {
+          alert('Please enter a custom URL.');
+          return;
+        }
+      }
+      try {
+        // Test valid URL
+        new URL(baseUrl);
+      } catch (err) {
+        alert('Invalid URL. Please enter a valid URL (including https://)');
+        return;
+      }
+      generateTable(baseUrl);
+    });
+
+    function generateTable(baseUrl) {
+      const tbody = document.getElementById('utmTableBody');
+      tbody.innerHTML = '';
+      for (let i = 0; i < 26; i++) {
+        const nato = natoWords[i];
+        let urlObj = new URL(baseUrl);
+        utmParams.forEach(p => urlObj.searchParams.set(p, nato));
+        let niceUrl = urlObj.href.replace(/^https?:\/\//, '');
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${i+1}</td>
+          <td class="text-capitalize">${nato}</td>
+          <td><a href="${urlObj.href}" target="_blank" rel="noopener">${niceUrl}</a></td>`;
+        tbody.appendChild(row);
+      }
+      document.getElementById('utmTableDiv').style.display = 'block';
+      // Scroll into view for user
+      document.getElementById('utmTableDiv').scrollIntoView({behavior: 'smooth'});
+    }
+
+    // Show/hide on load if custom is default
+    window.addEventListener('DOMContentLoaded', function() {
+      if (document.getElementById('presetUrl').value === 'custom') {
+        document.getElementById('customUrlDiv').style.display = 'block';
+        document.getElementById('customUrl').required = true;
+      }
+    });
+  </script>
+</body>
+</html>

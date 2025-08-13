@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generate UTM flood test links</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .footer a {
+            color: #777777;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #333333;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<main class="flex-shrink-0">
+    <div class="container py-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Utilities home</a></li>
+            </ol>
+        </nav>
+
+        <h1>Generate UTM flood test links</h1>
+
+        <div class="row mt-4">
+            <form id="marketingUrlForm">
+                <div class="row">
+                    <div class="col-lg-6 col-12 mb-3">
+                        <label for="urlSelect" class="form-label">Select Base URL</label>
+                        <select class="form-select" id="urlSelect">
+                            <!-- ... options unchanged ... -->
+                            <optgroup label="www.croneri.co.uk">
+                                <option value="https://www.croneri.co.uk">www.croneri.co.uk</option>
+                                <optgroup label="taa">
+                                    <option value="https://www.croneri.co.uk/accounting-firms">www.croneri.co.uk/accounting-firms</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/sole-practitioner">www.croneri.co.uk/tax-audit-accounting/sole-practitioner</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/small-firm">www.croneri.co.uk/tax-audit-accounting/small-firm</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/mid-tier">www.croneri.co.uk/tax-audit-accounting/mid-tier</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/large-firm">www.croneri.co.uk/tax-audit-accounting/large-firm</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection">www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection</option>
+                                    <option value="https://www.croneri.co.uk/finance-and-in-house-tax-teams">www.croneri.co.uk/finance-and-in-house-tax-teams</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/finance-team">www.croneri.co.uk/tax-audit-accounting/finance-team</option>
+                                    <option value="https://www.croneri.co.uk/tax-audit-accounting/corporate-tax">www.croneri.co.uk/tax-audit-accounting/corporate-tax</option>
+                                </optgroup>
+                                <!-- ...remaining options unchanged... -->
+                                <optgroup label="hcc">
+                                    <option value="https://www.croneri.co.uk/health-and-safety">www.croneri.co.uk/health-and-safety</option>
+                                    <option value="https://www.croneri.co.uk/health-and-safety/navigate-safety">www.croneri.co.uk/health-and-safety/navigate-safety</option>
+                                    <option value="https://www.croneri.co.uk/health-and-safety/navigate-environment">www.croneri.co.uk/health-and-safety/navigate-environment</option>
+                                    <option value="https://www.croneri.co.uk/care">www.croneri.co.uk/care</option>
+                                    <option value="https://www.croneri.co.uk/compliance/navigate-care">www.croneri.co.uk/compliance/navigate-care</option>
+                                    <option value="https://www.croneri.co.uk/compliance/navigate-primary-care">www.croneri.co.uk/compliance/navigate-primary-care</option>
+                                    <option value="https://www.croneri.co.uk/compliance">www.croneri.co.uk/compliance</option>
+                                    <option value="https://www.croneri.co.uk/compliance/navigate-business">www.croneri.co.uk/compliance/navigate-business</option>
+                                    <option value="https://www.croneri.co.uk/compliance/navigate-trade">www.croneri.co.uk/compliance/navigate-trade</option>
+                                    <option value="https://www.croneri.co.uk/compliance/navigate-transport">www.croneri.co.uk/compliance/navigate-transport</option>
+                                    <option value="https://www.croneri.co.uk/compliance/navigate-road-haulage">www.croneri.co.uk/compliance/navigate-road-haulage</option>
+                                </optgroup>
+                                <optgroup label="/cl">
+                                    <option value="https://www.croneri.co.uk/cl/my-vip-accounting-specialists">my-vip-accounting-specialists</option>
+                                    <option value="https://www.croneri.co.uk/cl/my-vip-tax-consultancy">my-vip-tax-consultancy</option>
+                                    <option value="https://www.croneri.co.uk/cl/navigate-care-compliance">navigate-care-compliance</option>
+                                    <option value="https://www.croneri.co.uk/cl/navigate-learning-accountancy-cpd">navigate-learning-accountancy-cpd</option>
+                                    <option value="https://www.croneri.co.uk/cl/navigate-platform-taa">navigate-platform-taa</option>
+                                    <option value="https://www.croneri.co.uk/cl/navigate-safety-compliance">navigate-safety-compliance</option>
+                                    <option value="https://www.croneri.co.uk/cl/pay-and-reward">pay-and-reward</option>
+                                    <option value="https://www.croneri.co.uk/our-story/croneri-ai">our-story/croneri-ai</option>
+                                </optgroup>
+                            </optgroup>
+                            <optgroup label="hr-inform.co.uk">
+                                <option value="https://www.hr-inform.co.uk">www.hr-inform.co.uk</option>
+                                <option value="https://cipd.hr-inform.co.uk">cipd.hr-inform.co.uk</option>
+                            </optgroup>
+                            <option value="https://app.croneri.co.uk">app.croneri.co.uk</option>
+                            <option value="https://learning.croneri.co.uk">learning.croneri.co.uk</option>
+                            <option value="https://library.croneri.co.uk">library.croneri.co.uk</option>
+                            <option value="https://pages.croneri.co.uk">pages.croneri.co.uk</option>
+                            <option value="https://uat--croneri.netlify.app">uat--croneri.netlify.app</option>
+                            <option value="https://www.cronertaxwise.com">www.cronertaxwise.com</option>
+                            <option value="https://www.myviptaxteam.com">www.myviptaxteam.com</option>
+                            <optgroup label="Staging">
+                                <option value="https://corp.staging.ciltdint.co.uk">corp.staging.ciltdint.co.uk</option>
+                                <option value="https://ecpd-learning.staging.ciltdint.co.uk/">ecpd-learning.staging.ciltdint.co.uk/</option>
+                                <option value="https://myvip.staging.ciltdint.co.uk">myvip.staging.ciltdint.co.uk</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="col-lg-6 col-12 mb-3">
+                        <label for="customUrlInput" class="form-label">Or enter a custom URL</label>
+                        <input type="url" class="form-control" id="customUrlInput" placeholder="https://www.croneri.co.uk">
+                    </div>
+                    <div class="col-12 mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="floodTestCheckbox">
+                            <label class="form-check-label" for="floodTestCheckbox">
+                                Flood test fields (generate random strings longer than 255 chars)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12 mb-3">
+                        <label for="utmContentInput" class="form-label">UTM Content (optional)</label>
+                        <input type="text" class="form-control" id="utmContentInput" placeholder="Auto-filled from path or random if empty">
+                    </div>
+                    <div class="col-lg-6 col-12 mb-3">
+                        <label for="utmTermInput" class="form-label">UTM Term (optional)</label>
+                        <input type="text" class="form-control" id="utmTermInput" placeholder="Random if empty">
+                    </div>
+                    <div class="col-12 my-3">
+                        <button type="button" class="btn btn-primary btn-lg d-block mx-auto" onclick="generateMatrix()">Generate Matrix</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="outputContainer" class="mt-5" style="display: none;">
+                <h4>Source vs Medium Matrix</h4>
+                <div id="sourceMediumMatrixContainer" class="mb-4"></div>
+                <h4>All Fields Random Link</h4>
+                <div id="allFieldsRandomContainer" class="mb-4"></div>
+                <h4>Clickable Links</h4>
+                <ol id="clickableLinksContainer" class="mb-4"></ol>
+                <h4>Generated Links</h4>
+                <textarea id="generatedLinks" class="form-control mb-4" rows="10" readonly></textarea>
+                <h4>Generated Matrix Table</h4>
+                <div id="matrixTableContainer"></div>
+            </div>
+        </div>
+
+        <script>
+            // Shared UTM data arrays and helpers
+            const UTM = {
+                sources: ["bing","facebook","google","linkedin","newsletter","twitter","youtube"],
+                mediums: ["banner","cpc","display","email","organic","partner","referral","social"],
+                terms: [
+                    "spring-sale", "spring-promo", "spring-offer", "spring-special",
+                    "summer-sale", "summer-promo", "summer-offer", "summer-special",
+                    "autumn-sale", "autumn-promo", "autumn-offer", "autumn-special",
+                    "winter-sale", "winter-promo", "winter-offer", "winter-special"
+                ],
+                nato: [
+                    "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
+                    "juliett", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo",
+                    "sierra", "tango", "uniform", "victor", "whiskey", "xray", "yankee", "zulu"
+                ],
+                randomFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+                randomString(len) {
+                    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+                    let result = '';
+                    for (let i = 0; i < len; i++) {
+                        result += chars[Math.floor(Math.random() * chars.length)];
+                    }
+                    return result;
+                },
+                randomNato() { return UTM.randomFrom(UTM.nato); },
+                getBaseUrl() {
+                    const customUrl = document.getElementById("customUrlInput").value.trim();
+                    return customUrl.length > 0 ? customUrl : document.getElementById("urlSelect").value;
+                },
+                natoFlood(minLen) {
+                    // Returns a dash-joined string of random NATO words longer than minLen
+                    let arr = [];
+                    let total = 0;
+                    while (total < minLen) {
+                        let word = UTM.randomNato();
+                        arr.push(word);
+                        total += word.length + 1; // +1 for dash
+                    }
+                    return arr.join('-');
+                },
+                getPathAndFileDash() {
+                    // Returns full path and file name from URL, dash separated
+                    let url = UTM.getBaseUrl();
+                    try {
+                        let u = new URL(url);
+                        let pathname = u.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
+                        // Remove trailing slash and empty
+                        return pathname ? pathname.replace(/\//g, '-').replace(/^-|-$/g, '') : '';
+                    } catch {
+                        // fallback for partial or invalid URLs
+                        let parts = url.split('/');
+                        let path = parts.slice(3).join('-').replace(/^-|-$/g, '');
+                        return path;
+                    }
+                }
+            };
+
+            // Prepopulate utm_content when page loads or URL selection changes or custom URL input
+            function prepopulateUtmContent(force = false) {
+                const utmContentInput = document.getElementById("utmContentInput");
+                // Only prepopulate if utm_content is empty or force is true (for base URL changes etc)
+                if (utmContentInput.value.trim() === '' || force) {
+                    const pathDash = UTM.getPathAndFileDash();
+                    utmContentInput.value = pathDash;
+                }
+            }
+
+            // Update UTM Content on base URL changes and custom URL input
+            document.getElementById('urlSelect').addEventListener('change', function() {
+                prepopulateUtmContent(true);
+            });
+            document.getElementById('customUrlInput').addEventListener('input', function() {
+                prepopulateUtmContent(true);
+            });
+
+            // On page load: prepopulate utm_content
+            window.addEventListener('DOMContentLoaded', function() {
+                prepopulateUtmContent(true);
+            });
+
+            function generateMatrix() {
+                const baseURL = UTM.getBaseUrl();
+                const floodTest = document.getElementById("floodTestCheckbox").checked;
+                let utmContentInput = document.getElementById("utmContentInput").value.trim();
+                const utmTermInput = document.getElementById("utmTermInput").value.trim();
+
+                // If utmContentInput is empty (user removed it), use random word
+                if (!utmContentInput) {
+                    utmContentInput = floodTest ? UTM.natoFlood(256) : UTM.randomNato();
+                }
+
+                // Generate 10 random URLs with UTM parameters
+                const urls = [];
+                const generatedLinks = [];
+                const clickableLinks = [];
+                for (let i = 0; i < 10; i++) {
+                    let utm_campaign = floodTest ? UTM.natoFlood(256) : Math.floor(1000 + Math.random() * 9000).toString();
+                    let utm_source = floodTest ? UTM.natoFlood(256) : UTM.randomFrom(UTM.sources);
+                    let utm_medium = floodTest ? UTM.natoFlood(256) : UTM.randomFrom(UTM.mediums);
+
+                    // Randomly select one of the click IDs
+                    const clickIdKey = UTM.randomFrom(["gclid", "fbclid", "msclkid"]);
+                    const clickIdValue = floodTest ? UTM.natoFlood(256) : UTM.randomNato();
+
+                    // utm_term logic
+                    let utm_term;
+                    if (utmTermInput) {
+                        utm_term = utmTermInput;
+                    } else {
+                        utm_term = floodTest ? UTM.natoFlood(256) : UTM.randomNato();
+                    }
+
+                    // Build URL params
+                    const urlParams = {
+                        utm_campaign,
+                        utm_source,
+                        utm_medium,
+                        [clickIdKey]: clickIdValue,
+                        utm_content: utmContentInput,
+                        utm_term
+                    };
+
+                    urls.push(urlParams);
+
+                    const params = new URLSearchParams(urlParams).toString();
+                    const fullUrl = `${baseURL}?${params}`;
+                    generatedLinks.push(fullUrl);
+                    clickableLinks.push(`<li class="lh-lg"><a href="${fullUrl}" target="_blank">${fullUrl}</a></li>`);
+                }
+
+                document.getElementById("clickableLinksContainer").innerHTML = clickableLinks.join("");
+                document.getElementById("generatedLinks").value = generatedLinks.join("\n");
+
+                // Matrix Table
+                let tableHTML = '<table class="table table-bordered table-striped">';
+                tableHTML += `
+                    <thead>
+                        <tr>
+                            <th>URL #</th>
+                            <th>utm_campaign</th>
+                            <th>utm_source</th>
+                            <th>utm_medium</th>
+                            <th>gclid</th>
+                            <th>fbclid</th>
+                            <th>msclkid</th>
+                            <th>utm_content</th>
+                            <th>utm_term</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                `;
+                urls.forEach((url, index) => {
+                    tableHTML += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${url.utm_campaign}</td>
+                            <td>${url.utm_source}</td>
+                            <td>${url.utm_medium}</td>
+                            <td>${url.gclid || ""}</td>
+                            <td>${url.fbclid || ""}</td>
+                            <td>${url.msclkid || ""}</td>
+                            <td>${url.utm_content || ""}</td>
+                            <td>${url.utm_term || ""}</td>
+                        </tr>
+                    `;
+                });
+                tableHTML += '</tbody></table>';
+                document.getElementById("matrixTableContainer").innerHTML = tableHTML;
+
+                // All fields random link
+                const allFieldsRandom = {
+                    utm_source: floodTest ? UTM.natoFlood(256) : UTM.randomFrom(UTM.sources),
+                    utm_medium: floodTest ? UTM.natoFlood(256) : UTM.randomFrom(UTM.mediums),
+                    utm_campaign: floodTest ? UTM.natoFlood(256) : Math.floor(1000 + Math.random() * 9000).toString(),
+                    utm_term: utmTermInput ? utmTermInput : (floodTest ? UTM.natoFlood(256) : UTM.randomFrom(UTM.terms) + "-" + UTM.randomString(4)),
+                    utm_content: utmContentInput,
+                    gclid: floodTest ? UTM.natoFlood(256) : UTM.randomNato() + "-" + UTM.randomString(2),
+                    fbclid: floodTest ? UTM.natoFlood(256) : UTM.randomNato() + "-" + UTM.randomString(2),
+                    msclkid: floodTest ? UTM.natoFlood(256) : UTM.randomNato() + "-" + UTM.randomString(2)
+                };
+                const allFieldsParams = new URLSearchParams(allFieldsRandom).toString();
+                const allFieldsUrl = `${baseURL}?${allFieldsParams}`;
+                document.getElementById("allFieldsRandomContainer").innerHTML =
+                    `<a href="${allFieldsUrl}" target="_blank">${allFieldsUrl}</a><br>
+                    <small>All UTM and click ID fields filled with random values${floodTest ? " (flood test)" : ""}</small>`;
+
+                // Show output
+                document.getElementById("outputContainer").style.display = "block";
+
+                generateSourceMediumMatrix(floodTest, utmContentInput, utmTermInput);
+            }
+
+            function generateSourceMediumMatrix(floodTest = false, utmContentInput = '', utmTermInput = '') {
+                const baseURL = UTM.getBaseUrl();
+                // Alphabetical order
+                const sources = [...UTM.sources].sort();
+                const mediums = [...UTM.mediums].sort();
+
+                let tableHTML = '<table class="table table-bordered align-middle table-striped">';
+                tableHTML += '<thead><tr><th>Source \\ Medium</th>';
+                mediums.forEach(medium => {
+                    tableHTML += `<th>${medium}</th>`;
+                });
+                tableHTML += '</tr></thead><tbody>';
+
+                sources.forEach(source => {
+                    tableHTML += `<tr><th>${source}</th>`;
+                    mediums.forEach(medium => {
+                        let utm_campaign = floodTest ? UTM.natoFlood(256) : Math.floor(1000 + Math.random() * 9000).toString();
+                        let params = {
+                            utm_source: floodTest ? UTM.natoFlood(256) : source,
+                            utm_medium: floodTest ? UTM.natoFlood(256) : medium,
+                            utm_campaign: utm_campaign
+                        };
+                        // Click ID logic
+                        if(source === "google" && medium === "cpc") params.gclid = floodTest ? UTM.natoFlood(256) : UTM.randomNato() + "-" + UTM.randomString(2);
+                        if(source === "bing" && medium === "cpc") params.msclkid = floodTest ? UTM.natoFlood(256) : UTM.randomNato() + "-" + UTM.randomString(2);
+                        if(source === "facebook") params.fbclid = floodTest ? UTM.natoFlood(256) : UTM.randomNato() + "-" + UTM.randomString(2);
+                        // utm_content and utm_term logic
+                        params.utm_content = utmContentInput;
+                        if (utmTermInput) {
+                            params.utm_term = utmTermInput;
+                        } else {
+                            params.utm_term = floodTest ? UTM.natoFlood(256) : UTM.randomNato();
+                        }
+                        let queryString = new URLSearchParams(params).toString();
+                        let url = `${baseURL}?${queryString}`;
+                        tableHTML += `<td><a href="${url}" target="_blank">link</a></td>`;
+                    });
+                    tableHTML += '</tr>';
+                });
+                tableHTML += '</tbody></table>';
+                document.getElementById("sourceMediumMatrixContainer").innerHTML = tableHTML;
+            }
+        </script>
+    </div>
+</main>
+<footer class="footer mt-auto bg-light bg-gradient">
+    <!-- ...footer unchanged... -->
+    <div class="container mt-5 mb-3">
+        <div class="row">
+            <div class="col-md-3">
+                <h5>CIL Core</h5>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.croneri.co.uk/" target="_blank">Croner-i</a></li>
+                    <li><a href="https://app.croneri.co.uk/"  target="_blank">App</a></li>
+                    <li><a href="https://learning.croneri.co.uk/"  target="_blank">Learning</a></li>
+                    <li><a href="https://library.croneri.co.uk/"  target="_blank">Library</a></li>
+                    <li><a href="https://corp.staging.ciltdint.co.uk/"  target="_blank">www staging</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>Other</h5>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.hr-inform.co.uk/" target="_blank">HR-inform</a></li>
+                    <li><a href="https://www.cronertaxwise.com/" target="_blank">CronerTaxWise.com</a></li>
+                    <li><a href="https://www.myviptaxteam.com/" target="_blank">MyVipTaxTeam.com</a></li>
+                    <li><a href="https://myvip.staging.ciltdint.co.uk/" target="_blank">MyVIP staging</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>External</h5>
+                <ul class="list-unstyled">
+                    <li><a href="https://github.com/" target="_blank">GitHub.com</a></li>
+                    <li><a href="https://app.landbot.io/signin/" target="_blank">Landbot.io</a></li>
+                    <li><a href="https://app.marketo.com/homepage/login" target="_blank">Marketo.com</a></li>
+                    <ul><li><a href="https://experience.adobe.com/#/@croner/so:463-YBC-525/marketo-engage" target="_blank">experience.adobe.com</a></li></ul>
+                    <li><a href="https://my.onetrust.com/s/login/" target="_blank">OneTrust</a></li>
+                    <li><a href="https://www.semrush.com/projects/" target="_blank">SEMrush.com</a></li>
+                    <li><a href="https://tinypng.com/" target="_blank">Tinypng.com</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>Google</h5>
+                <ul class="list-unstyled">
+                    <li><a href="https://analytics.google.com/analytics/web/" target="_blank">Analytics</a></li>
+                    <li><a href="https://lookerstudio.google.com/navigation/reporting" target="_blank">Looker Studio</a></li>
+                    <li><a href="https://search.google.com/search-console?resource_id=https://pages.croneri.co.uk/" target="_blank">Search Console</a></li>
+                    <li><a href="https://tagmanager.google.com/#/home" target="_blank">TagManager</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

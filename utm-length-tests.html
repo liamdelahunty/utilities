@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UTM Flood Test Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; }
+    .output-table td, .output-table th { font-size: 0.95rem; }
+    .form-label { font-weight: 500; }
+    .table-responsive { max-height: 400px; overflow-y: auto; }
+    .small-label { font-size: .92em; color: #666; }
+    .custom-url-group { display: none; }
+    /* Custom URL input wider */
+    #customUrl {
+      min-width: 400px;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (max-width: 600px) {
+      #customUrl {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <h1 class="mb-4">UTM Flood Test Tool</h1>
+    <form id="utm-flood-form" class="card shadow-sm p-4 mb-4">
+      <div class="mb-3">
+        <label for="baseUrl" class="form-label">Select Base URL</label>
+        <select class="form-select" id="baseUrl" required>
+          <option value="">Please select</option>
+          <option value="custom">Custom URL...</option>
+          <optgroup label="www.croneri.co.uk">
+            <option value="https://www.croneri.co.uk">www.croneri.co.uk</option>
+            <optgroup label="taa">
+              <option value="https://www.croneri.co.uk/accounting-firms">www.croneri.co.uk/accounting-firms</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/sole-practitioner">www.croneri.co.uk/tax-audit-accounting/sole-practitioner</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/small-firm">www.croneri.co.uk/tax-audit-accounting/small-firm</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/mid-tier">www.croneri.co.uk/tax-audit-accounting/mid-tier</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/large-firm">www.croneri.co.uk/tax-audit-accounting/large-firm</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection">www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection</option>
+              <option value="https://www.croneri.co.uk/finance-and-in-house-tax-teams">www.croneri.co.uk/finance-and-in-house-tax-teams</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/finance-team">www.croneri.co.uk/tax-audit-accounting/finance-team</option>
+              <option value="https://www.croneri.co.uk/tax-audit-accounting/corporate-tax">www.croneri.co.uk/tax-audit-accounting/corporate-tax</option>
+            </optgroup>
+            <optgroup label="hcc">
+              <option value="https://www.croneri.co.uk/health-and-safety">www.croneri.co.uk/health-and-safety</option>
+              <option value="https://www.croneri.co.uk/health-and-safety/navigate-safety">www.croneri.co.uk/health-and-safety/navigate-safety</option>
+              <option value="https://www.croneri.co.uk/health-and-safety/navigate-environment">www.croneri.co.uk/health-and-safety/navigate-environment</option>
+              <option value="https://www.croneri.co.uk/care">www.croneri.co.uk/care</option>
+              <option value="https://www.croneri.co.uk/compliance/navigate-care">www.croneri.co.uk/compliance/navigate-care</option>
+              <option value="https://www.croneri.co.uk/compliance/navigate-primary-care">www.croneri.co.uk/compliance/navigate-primary-care</option>
+              <option value="https://www.croneri.co.uk/compliance">www.croneri.co.uk/compliance</option>
+              <option value="https://www.croneri.co.uk/compliance/navigate-business">www.croneri.co.uk/compliance/navigate-business</option>
+              <option value="https://www.croneri.co.uk/compliance/navigate-trade">www.croneri.co.uk/compliance/navigate-trade</option>
+              <option value="https://www.croneri.co.uk/compliance/navigate-transport">www.croneri.co.uk/compliance/navigate-transport</option>
+              <option value="https://www.croneri.co.uk/compliance/navigate-road-haulage">www.croneri.co.uk/compliance/navigate-road-haulage</option>
+            </optgroup>
+            <optgroup label="/cl">
+              <option value="https://www.croneri.co.uk/cl/my-vip-accounting-specialists">my-vip-accounting-specialists</option>
+              <option value="https://www.croneri.co.uk/cl/my-vip-tax-consultancy">my-vip-tax-consultancy</option>
+              <option value="https://www.croneri.co.uk/cl/navigate-care-compliance">navigate-care-compliance</option>
+              <option value="https://www.croneri.co.uk/cl/navigate-learning-accountancy-cpd">navigate-learning-accountancy-cpd</option>
+              <option value="https://www.croneri.co.uk/cl/navigate-platform-taa">navigate-platform-taa</option>
+              <option value="https://www.croneri.co.uk/cl/navigate-safety-compliance">navigate-safety-compliance</option>
+              <option value="https://www.croneri.co.uk/cl/pay-and-reward">pay-and-reward</option>
+              <option value="https://www.croneri.co.uk/our-story/croneri-ai">our-story/croneri-ai</option>
+            </optgroup>
+          </optgroup>
+
+        </select>
+        <div class="input-group mt-2 custom-url-group">
+          <input type="url" class="form-control" id="customUrl" placeholder="Enter custom URL">
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label for="minLength" class="form-label">Min URL Length</label>
+          <input type="number" class="form-control" id="minLength" min="10" max="2000" value="300" required>
+          <div class="small-label">Minimum total URL length to generate (including base URL and param)</div>
+        </div>
+        <div class="col-sm-6">
+          <label for="maxLength" class="form-label">Max URL Length</label>
+          <input type="number" class="form-control" id="maxLength" min="10" max="2000" value="310" required>
+          <div class="small-label">Maximum total URL length to generate</div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Generate URLs</button>
+      </div>
+    </form>
+
+    <div id="output-section" style="display:none;">
+      <h2 class="h5 mb-3">Generated URLs</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped output-table align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Total URL Length</th>
+              <th>Query String Length</th>
+              <th>Parameter Length</th>
+              <th>Parameter Name</th>
+              <th>Parameter Value</th>
+              <th>Generated URL</th>
+              <th>Copy</th>
+            </tr>
+          </thead>
+          <tbody id="output-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS (for tooltips, etc) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Utility: random string (letters and numbers)
+    function randomString(length) {
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let result = '';
+      for (let i = 0; i < length; ++i)
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      return result;
+    }
+
+    // Utility: random parameter name (3-7 chars)
+    function randomParamName() {
+      return randomString(3 + Math.floor(Math.random() * 5));
+    }
+
+    // Get base URL, respecting custom selection
+    function getBaseUrl() {
+      const sel = document.getElementById('baseUrl');
+      const val = sel.value;
+      if (val === 'custom') {
+        const custom = document.getElementById('customUrl').value.trim();
+        return custom;
+      }
+      return val;
+    }
+
+    // Show/hide custom URL field based on dropdown
+    document.getElementById('baseUrl').addEventListener('change', function() {
+      document.querySelector('.custom-url-group').style.display =
+      (this.value === 'custom') ? 'block' : 'none';
+      if (this.value === 'custom') {
+        document.getElementById('customUrl').setAttribute('required', 'required');
+        document.getElementById('customUrl').focus();
+      } else {
+        document.getElementById('customUrl').removeAttribute('required');
+      }
+    });
+
+    // Copy to clipboard
+    function copyToClipboard(text, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.innerHTML = "Copied!";
+          setTimeout(() => { btn.innerHTML = "Copy"; }, 1200);
+        });
+      } else {
+        // fallback for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        btn.innerHTML = "Copied!";
+        setTimeout(() => { btn.innerHTML = "Copy"; }, 1200);
+      }
+    }
+
+    // Main form handler
+    document.getElementById('utm-flood-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Get input values
+      let baseUrl = getBaseUrl();
+      const minLen = parseInt(document.getElementById('minLength').value, 10);
+      const maxLen = parseInt(document.getElementById('maxLength').value, 10);
+
+      // Validate
+      if (!baseUrl || !(baseUrl.startsWith('http://') || baseUrl.startsWith('https://'))) {
+        alert('Please enter a valid base URL starting with http:// or https://');
+        return;
+      }
+      if (minLen > maxLen) {
+        alert('Minimum length must be less than or equal to maximum length.');
+        return;
+      }
+      // Prepare base url for param appending
+      if (baseUrl.indexOf('?') !== -1 && !baseUrl.endsWith('?') && !baseUrl.endsWith('&')) {
+        // For existing query, ensure it ends with & or ?
+        baseUrl += baseUrl.endsWith('&') ? '' : '&';
+      } else if (!baseUrl.endsWith('?') && !baseUrl.endsWith('&')) {
+        baseUrl += baseUrl.includes('?') ? '' : '?';
+      }
+
+      // Reset output
+      const tbody = document.getElementById('output-tbody');
+      tbody.innerHTML = '';
+      let count = 0;
+
+      for (let targetLen = minLen; targetLen <= maxLen; targetLen++) {
+        // INCREASE by 5 as requested
+        const effectiveLen = targetLen + 5;
+
+        // 1. Generate random param name (3-7 chars)
+        const paramName = randomParamName();
+
+        // 2. Calculate available space for value
+        // Structure: base + paramName + '=' + paramValue
+        const urlStart = baseUrl + paramName + '=';
+        const remainingLen = effectiveLen - urlStart.length;
+        if (remainingLen < 1) continue; // skip; can't fit at least 1 char
+
+        // 3. Generate random value to exactly reach required length
+        const paramValue = randomString(remainingLen);
+
+        const fullUrl = urlStart + paramValue;
+        const totalLen = fullUrl.length;
+        const queryString = paramName + '=' + paramValue;
+        const queryStringLen = queryString.length;
+        const paramLen = paramValue.length;
+
+        // Output row
+        count++;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${count}</td>
+          <td>${totalLen}</td>
+          <td>${queryStringLen}</td>
+          <td>${paramLen}</td>
+          <td>${paramName}</td>
+          <td><span class="text-break">${paramValue}</span></td>
+          <td style="max-width:270px;word-break:break-all;">
+            <a href="${fullUrl}" class="d-inline-block text-break" target="_blank" rel="noopener">${fullUrl}</a>
+          </td>
+          <td>
+            <button class="btn btn-outline-secondary btn-sm" type="button">Copy</button>
+          </td>
+        `;
+        // Attach copy handler
+        tr.querySelector('button').onclick = function() {
+          copyToClipboard(fullUrl, this);
+        };
+        tbody.appendChild(tr);
+      }
+
+      document.getElementById('output-section').style.display = (count > 0) ? 'block' : 'none';
+      if (count === 0) {
+        alert('No URLs could be generated with the given constraints. Try increasing the max length or choosing a shorter base URL.');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Webinar Cards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- PapaParse CSV parser -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <style>
+        .webinar-card img {
+            max-height: 160px;
+            object-fit: cover;
+        }
+        .webinar-card-title {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .webinar-card-date {
+            font-size: 0.95rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h2>Webinar List</h2>
+            <p>Upload your CSV file (columns: Webinar Name, Date, Link, Image) to see your webinars below. Both the name and image link to the webinar.</p>
+            <input type="file" id="csvFileInput" accept=".csv" class="form-control mb-3" />
+        </div>
+    </div>
+    <div class="row" id="webinarCards"></div>
+    <div class="row mt-4">
+        <div class="col-12">
+            <label for="htmlOutput" class="form-label">Generated HTML (copy for publishing):</label>
+            <textarea id="htmlOutput" class="form-control" rows="8" readonly style="font-family: monospace;"></textarea>
+            <button class="btn btn-success mt-2" onclick="copyHTML()">Copy HTML to Clipboard</button>
+            <span id="copiedMsg" class="ms-2 text-success" style="display:none;">Copied!</span>
+        </div>
+    </div>
+</div>
+<script>
+document.getElementById('csvFileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function(results) {
+            renderWebinarCards(results.data);
+            renderHTMLTextarea(results.data);
+        }
+    });
+});
+
+function renderWebinarCards(rows) {
+    const grid = document.getElementById('webinarCards');
+    grid.innerHTML = "";
+
+    if (!rows.length) {
+        grid.innerHTML = '<div class="alert alert-warning">No data found.</div>';
+        return;
+    }
+
+    rows.forEach(row => {
+        // Data cleanup for security
+        const name = escapeHTML(row['Webinar Name']);
+        const date = escapeHTML(row['Date']);
+        const link = escapeHTML(row['Link']);
+        const image = escapeHTML(row['Image']);
+
+        // Card HTML
+        const cardCol = document.createElement('div');
+        cardCol.className = "col-12 col-sm-6 col-md-4 col-lg-3 mb-4";
+
+        cardCol.innerHTML = `
+        <div class="card webinar-card h-100 shadow-sm">
+            <a href="${link}" target="_blank" rel="noopener noreferrer">
+                <img src="${image}" class="card-img-top" alt="${name}">
+            </a>
+            <div class="card-body d-flex flex-column">
+                <a href="${link}" target="_blank" rel="noopener noreferrer" class="webinar-card-title text-decoration-none">
+                    ${name}
+                </a>
+                <div class="webinar-card-date mt-auto">${date}</div>
+            </div>
+        </div>
+        `;
+
+        grid.appendChild(cardCol);
+    });
+}
+
+function renderHTMLTextarea(rows) {
+    let html = `<div class="row">\n`;
+    rows.forEach(row => {
+        const name = escapeHTML(row['Webinar Name']);
+        const date = escapeHTML(row['Date']);
+        const link = escapeHTML(row['Link']);
+        const image = escapeHTML(row['Image']);
+        html += `  <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+    <div class="card webinar-card h-100 shadow-sm">
+        <a href="${link}" target="_blank" rel="noopener noreferrer">
+            <img src="${image}" class="card-img-top" alt="${name}">
+        </a>
+        <div class="card-body d-flex flex-column">
+            <a href="${link}" target="_blank" rel="noopener noreferrer" class="webinar-card-title text-decoration-none">
+                ${name}
+            </a>
+            <div class="webinar-card-date mt-auto">${date}</div>
+        </div>
+    </div>
+  </div>\n`;
+    });
+    html += `</div>`;
+    document.getElementById('htmlOutput').value = html;
+}
+
+// Utility to escape HTML special characters
+function escapeHTML(str) {
+    if (!str) return "";
+    return str.replace(/[&<>"']/g, function(m) {
+        return ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[m];
+    });
+}
+
+// Copy the HTML output to clipboard
+function copyHTML() {
+    const htmlOutput = document.getElementById('htmlOutput');
+    htmlOutput.select();
+    htmlOutput.setSelectionRange(0, 99999); // For mobile devices
+    document.execCommand('copy');
+    // Feedback
+    const copiedMsg = document.getElementById('copiedMsg');
+    copiedMsg.style.display = "inline";
+    setTimeout(() => { copiedMsg.style.display = "none"; }, 1500);
+}
+</script>
+</body>
+</html>

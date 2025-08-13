@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Component Exporter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-4">
+        <h2 class="mb-4">URL Component Exporter</h2>
+        <form id="urlForm" class="mb-4">
+            <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" id="urlInput" placeholder="Enter a URL" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Export</button>
+        </form>
+        <div id="resultSection" style="display:none;">
+            <h4>URL Components:</h4>
+            <table class="table table-bordered w-auto">
+                <tbody id="resultTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function extractFileFromPath(path) {
+            if (!path) return '';
+            const segments = path.split('/');
+            let lastSegment = segments.pop() || segments.pop(); // handle trailing slash
+            if (lastSegment && lastSegment.includes('.')) {
+                return lastSegment;
+            }
+            return '';
+        }
+
+        document.getElementById('urlForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const urlInput = document.getElementById('urlInput').value.trim();
+            let url;
+            try {
+                url = new URL(urlInput);
+            } catch (err) {
+                alert('Please enter a valid URL.');
+                return;
+            }
+            const domain = url.hostname;
+            const path = url.pathname;
+            const file = extractFileFromPath(path);
+
+            // Prepare rows: first 3 for domain, path, file
+            let rows = `
+                <tr>
+                    <th>Domain</th>
+                    <td>${domain}</td>
+                </tr>
+                <tr>
+                    <th>Path</th>
+                    <td>${path}</td>
+                </tr>
+                <tr>
+                    <th>File</th>
+                    <td>${file}</td>
+                </tr>
+            `;
+
+            // Parameters: each on a new row
+            const params = new URLSearchParams(url.search);
+            let paramAdded = false;
+            for (const [key, value] of params.entries()) {
+                rows += `
+                    <tr>
+                        <th>${key}</th>
+                        <td>${value}</td>
+                    </tr>
+                `;
+                paramAdded = true;
+            }
+            if (!paramAdded) {
+                rows += `
+                    <tr>
+                        <th>Parameters</th>
+                        <td>None</td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById('resultTableBody').innerHTML = rows;
+            document.getElementById('resultSection').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
