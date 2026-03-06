@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Domain Search Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f8f9fa;
+    }
+    .domain-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .search-links a {
+      word-break: break-all;
+    }
+    .form-section {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .bootstrap-logo {
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #563d7c;
+    }
+  .sticky-footer {
+      margin-top: auto;
+      width: 100%;
+      max-height: 300px; 
+      overflow-y: auto;  /* Add a scrollbar if content exceeds max-height */
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white mb-4 shadow-sm">
+    <div class="container">
+      <span class="navbar-brand bootstrap-logo">Domain Search Generator</span>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+        <div class="form-section mb-4">
+          <form id="searchForm">
+            <div class="mb-3">
+              <label for="domainSelect" class="form-label">Choose a domain</label>
+              <select class="form-select" id="domainSelect" name="domainSelect">
+                <option value="all" selected>All domains</option>
+                <option value="accountancydaily.co">accountancydaily.co</option>
+                <option value="accountantadvice.co.uk">accountantadvice.co.uk</option>
+                <option value="brighthr.com">brighthr.com</option>
+                <option value="croner.co.uk">croner.co.uk</option>
+                <option value="croneri.co.uk">croneri.co.uk</option>
+                <option value="cronertaxwise.com">cronertaxwise.com</option>
+                <option value="employeradvice.org">employeradvice.org</option>
+                <option value="employerline.ca">employerline.ca</option>
+                <option value="employerline.co.nz">employerline.co.nz</option>
+                <option value="employersdirect.ie">employersdirect.ie</option>
+                <option value="employersdirect.org.uk">employersdirect.org.uk</option>
+                <option value="employsure.co.nz">employsure.co.nz</option>
+                <option value="employsure.com.au">employsure.com.au</option>
+                <option value="fairworkhelp.com.au">fairworkhelp.com.au</option>
+                <option value="healthassured.org">healthassured.org</option>
+                <option value="hr-inform.co.uk">hr-inform.co.uk</option>
+                <option value="hr-inform.ie">hr-inform.ie</option>
+                <option value="myviptaxteam.com">myviptaxteam.com</option>
+                <option value="peninsulacanada.ca">peninsulacanada.ca</option>
+                <option value="peninsulagrouplimited.co.nz">peninsulagrouplimited.co.nz</option>
+                <option value="peninsulagrouplimited.com">peninsulagrouplimited.com</option>
+                <option value="peninsulagrouplimited.com.au">peninsulagrouplimited.com.au</option>
+                <option value="wisdomwellbeing.com">wisdomwellbeing.com</option>
+              </select>
+              <small class="form-text text-muted">Select a domain or choose "All domains"</small>
+            </div>
+            <div class="mb-3">
+              <label for="inputDomain" class="form-label">Or enter a new domain (optional)</label>
+              <input type="text" class="form-control" id="inputDomain" name="inputDomain" placeholder="e.g. example.com">
+              <small class="form-text text-muted">If filled, this will be used instead of selection above.</small>
+            </div>
+            <div class="mb-3">
+              <label for="searchTerm" class="form-label">Search term</label>
+              <input type="text" class="form-control" id="searchTerm" name="searchTerm" placeholder="Type your search term..." required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Generate Google Search Links</button>
+          </form>
+        </div>
+        <div id="results" class="search-links"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const domains = [
+      "accountancydaily.co",
+      "accountantadvice.co.uk",
+      "brighthr.com",
+      "croner.co.uk",
+      "croneri.co.uk",
+      "cronertaxwise.com",
+      "employeradvice.org",
+      "employerline.ca",
+      "employerline.co.nz",
+      "employersdirect.ie",
+      "employersdirect.org.uk",
+      "employsure.co.nz",
+      "employsure.com.au",
+      "fairworkhelp.com.au",
+      "healthassured.org",
+      "hr-inform.co.uk",
+      "hr-inform.ie",
+      "myviptaxteam.com",
+      "peninsulacanada.ca",
+      "peninsulagrouplimited.co.nz",
+      "peninsulagrouplimited.com",
+      "peninsulagrouplimited.com.au",
+      "peninsulagrouplimited.com/ie",
+      "wisdomwellbeing.com"
+    ];
+
+    function buildGoogleSearchUrl(searchTerm, domain) {
+      if (domain === "all") {
+        // Build a search with all domains using OR
+        const siteQueries = domains.map(d => `site:${d}`).join(' OR ');
+        return `https://www.google.com/search?q=${encodeURIComponent(searchTerm + ' ' + siteQueries)}`;
+      } else {
+        return `https://www.google.com/search?q=${encodeURIComponent(searchTerm + ' site:' + domain)}`;
+      }
+    }
+
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const domainSelect = document.getElementById('domainSelect').value;
+      const inputDomain = document.getElementById('inputDomain').value.trim();
+      const searchTerm = document.getElementById('searchTerm').value.trim();
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '';
+
+      if (!searchTerm) {
+        resultsDiv.innerHTML = '<div class="alert alert-warning">Please enter a search term.</div>';
+        return;
+      }
+
+      let linksHTML = '<h5 class="mb-3">Google Search Links</h5><ul class="list-group">';
+      if (inputDomain) {
+        const url = buildGoogleSearchUrl(searchTerm, inputDomain);
+        linksHTML += `<li class="list-group-item"><a href="${url}" target="_blank" rel="noopener">Search "${searchTerm}" on <strong>${inputDomain}</strong></a></li>`;
+      } else if (domainSelect === "all") {
+        const url = buildGoogleSearchUrl(searchTerm, "all");
+        linksHTML += `<li class="list-group-item"><a href="${url}" target="_blank" rel="noopener">Search "${searchTerm}" across <strong>all domains</strong></a></li>`;
+        // Optionally: List individual domain searches
+        linksHTML += `<li class="list-group-item bg-light"><strong>Individual Domains:</strong></li>`;
+        domains.forEach(domain => {
+          const url = buildGoogleSearchUrl(searchTerm, domain);
+          linksHTML += `<li class="list-group-item"><a href="${url}" target="_blank" rel="noopener">"${searchTerm}" on <strong>${domain}</strong></a></li>`;
+        });
+      } else {
+        const url = buildGoogleSearchUrl(searchTerm, domainSelect);
+        linksHTML += `<li class="list-group-item"><a href="${url}" target="_blank" rel="noopener">Search "${searchTerm}" on <strong>${domainSelect}</strong></a></li>`;
+      }
+      linksHTML += '</ul>';
+      resultsDiv.innerHTML = linksHTML;
+    });
+  </script>
+<footer class="bg-white border-top pt-4 pb-3 mt-auto sticky-footer">
+  <div class="container text-center">
+    <p class="mb-2 text-muted"><a href="https://www.croneri.co.uk/" class="link-secondary" target="_blank" rel="noopener">&copy; Croner-i Limited 2025</a></p>
+    <ul class="list-inline">
+      <li class="list-inline-item">
+        Liam Delahunty
+      </li>
+      <li class="list-inline-item">
+        <a href="mailto:liam.delahunty@croneri.co.uk" class="link-secondary" target="_blank" rel="noopener">
+          Email
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

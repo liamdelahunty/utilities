@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookmarklet Share Page</title>
+
+    <!-- Bootstrap CSS (v5.3) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { padding-top: 3rem; }
+        .bookmarklet-btn {
+            /* Make the generated button look like a normal link/button */
+            font-weight: 600;
+        }
+        .code-block {
+            background:#f8f9fa;
+            border:1px solid #dee2e6;
+            padding:.75rem;
+            border-radius:.25rem;
+            white-space:pre-wrap;
+            word-break:break-all;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="mb-5 text-center">
+        <h1 class="display-4">Share Your Bookmarklet</h1>
+        <p class="lead">Paste a JavaScript bookmarklet below and get a ready‑to‑drag button.</p>
+    </header>
+
+    <!-- Instructions -->
+    <section class="mb-5">
+        <h2>How to install a bookmarklet (Windows – Chrome / Edge)</h2>
+        <ol class="list-group list-group-numbered">
+            <li class="list-group-item">
+                Drag the <strong>generated button</strong> (shown after you paste your code) onto your browser’s bookmarks toolbar.
+            </li>
+            <li class="list-group-item">
+                If the bookmarks bar isn’t visible, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> to toggle it.
+            </li>
+            <li class="list-group-item">
+                Click the bookmarklet whenever you want to run its script on the current page.
+            </li>
+        </ol>
+    </section>
+
+    <!-- Bookmarklet Input -->
+    <section class="mb-4">
+        <h2>Paste your bookmarklet code</h2>
+        <div class="mb-3">
+            <textarea id="bm-input"
+                      class="form-control"
+                      rows="4"
+                      placeholder="e.g. javascript:(function(){alert('Hello');})();"></textarea>
+        </div>
+        <button id="generate-btn" class="btn btn-primary">Generate Share Button</button>
+    </section>
+
+    <!-- Result -->
+    <section id="result-section" class="d-none">
+        <h2>Your Share Button</h2>
+        <p>Drag the button below to your bookmarks bar.</p>
+        <a id="share-link"
+           class="btn btn-success bookmarklet-btn"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">My Bookmarklet</a>
+
+        <h3 class="mt-4">HTML snippet (copy‑paste elsewhere)</h3>
+        <div class="code-block" id="html-snippet"></div>
+    </section>
+
+</div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+    // Helper: ensure the string starts with "javascript:"
+    function normalizeBookmarklet(code) {
+        code = code.trim();
+        if (!code.toLowerCase().startsWith('javascript:')) {
+            // Encode the raw JS and prepend the scheme
+            return 'javascript:' + encodeURIComponent('(function(){' + code + '})()');
+        }
+        // If already a full bookmarklet, just URL‑encode the part after the scheme
+        const parts = code.split(':');
+        const payload = parts.slice(1).join(':');
+        return 'javascript:' + encodeURIComponent(payload);
+    }
+
+    document.getElementById('generate-btn').addEventListener('click', function () {
+        const raw = document.getElementById('bm-input').value;
+        if (!raw) {
+            alert('Please paste a bookmarklet or JavaScript snippet first.');
+            return;
+        }
+
+        const bm = normalizeBookmarklet(raw);
+
+        // Update the share button
+        const link = document.getElementById('share-link');
+        link.setAttribute('href', bm);
+        link.textContent = 'Run Bookmarklet';
+
+        // Show a ready‑to‑copy HTML snippet
+        const snippet = `<a href="${bm}" class="btn btn-success">Run Bookmarklet</a>`;
+        document.getElementById('html-snippet').textContent = snippet;
+
+        // Reveal the result section
+        document.getElementById('result-section').classList.remove('d-none');
+    });
+</script>
+</body>
+</html>

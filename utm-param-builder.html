@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UTM Param Builder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container mb-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Utilities home</a></li>
+                <li class="breadcrumb-item"><a href="utm-index.html">UTM utilities</a></li>
+            </ol>
+        </nav>
+        <h1>UTM Param Builder</h1>
+        <form id="utmForm" autocomplete="off">
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <label for="baseUrlSelect" class="form-label">Select Base URL</label>
+                    <select class="form-select" id="baseUrlSelect">
+                        <optgroup label="www.croneri.co.uk">
+                            <option value="https://www.croneri.co.uk">www.croneri.co.uk</option>
+                            <optgroup label="taa">
+                                <option value="https://www.croneri.co.uk/accounting-firms">www.croneri.co.uk/accounting-firms</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/sole-practitioner">www.croneri.co.uk/tax-audit-accounting/sole-practitioner</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/small-firm">www.croneri.co.uk/tax-audit-accounting/small-firm</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/mid-tier">www.croneri.co.uk/tax-audit-accounting/mid-tier</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/large-firm">www.croneri.co.uk/tax-audit-accounting/large-firm</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection">www.croneri.co.uk/tax-audit-accounting/tax-enquiry-fee-protection</option>
+                                <option value="https://www.croneri.co.uk/finance-and-in-house-tax-teams">www.croneri.co.uk/finance-and-in-house-tax-teams</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/finance-team">www.croneri.co.uk/tax-audit-accounting/finance-team</option>
+                                <option value="https://www.croneri.co.uk/tax-audit-accounting/corporate-tax">www.croneri.co.uk/tax-audit-accounting/corporate-tax</option>
+                            </optgroup>
+                            <optgroup label="hcc">
+                                <option value="https://www.croneri.co.uk/health-and-safety">www.croneri.co.uk/health-and-safety</option>
+                                <option value="https://www.croneri.co.uk/health-and-safety/navigate-safety">www.croneri.co.uk/health-and-safety/navigate-safety</option>
+                                <option value="https://www.croneri.co.uk/health-and-safety/navigate-environment">www.croneri.co.uk/health-and-safety/navigate-environment</option>
+                                <option value="https://www.croneri.co.uk/care">www.croneri.co.uk/care</option>
+                                <option value="https://www.croneri.co.uk/compliance/navigate-care">www.croneri.co.uk/compliance/navigate-care</option>
+                                <option value="https://www.croneri.co.uk/compliance/navigate-primary-care">www.croneri.co.uk/compliance/navigate-primary-care</option>
+                                <option value="https://www.croneri.co.uk/compliance">www.croneri.co.uk/compliance</option>
+                                <option value="https://www.croneri.co.uk/compliance/navigate-business">www.croneri.co.uk/compliance/navigate-business</option>
+                                <option value="https://www.croneri.co.uk/compliance/navigate-trade">www.croneri.co.uk/compliance/navigate-trade</option>
+                                <option value="https://www.croneri.co.uk/compliance/navigate-transport">www.croneri.co.uk/compliance/navigate-transport</option>
+                                <option value="https://www.croneri.co.uk/compliance/navigate-road-haulage">www.croneri.co.uk/compliance/navigate-road-haulage</option>
+                            </optgroup>
+                            <optgroup label="/cl">
+                                <option value="https://www.croneri.co.uk/cl/my-vip-accounting-specialists">my-vip-accounting-specialists</option>
+                                <option value="https://www.croneri.co.uk/cl/my-vip-tax-consultancy">my-vip-tax-consultancy</option>
+                                <option value="https://www.croneri.co.uk/cl/navigate-care-compliance">navigate-care-compliance</option>
+                                <option value="https://www.croneri.co.uk/cl/navigate-learning-accountancy-cpd">navigate-learning-accountancy-cpd</option>
+                                <option value="https://www.croneri.co.uk/cl/navigate-platform-taa">navigate-platform-taa</option>
+                                <option value="https://www.croneri.co.uk/cl/navigate-safety-compliance">navigate-safety-compliance</option>
+                                <option value="https://www.croneri.co.uk/cl/pay-and-reward">pay-and-reward</option>
+                                <option value="https://www.croneri.co.uk/our-story/croneri-ai">our-story/croneri-ai</option>
+                            </optgroup>
+                        </optgroup>
+                        <optgroup label="hr-inform.co.uk">
+                            <option value="https://www.hr-inform.co.uk">www.hr-inform.co.uk</option>
+                            <option value="https://cipd.hr-inform.co.uk">cipd.hr-inform.co.uk</option>
+                        </optgroup>
+                        <option value="https://app.croneri.co.uk">app.croneri.co.uk</option>
+                        <option value="https://learning.croneri.co.uk">learning.croneri.co.uk</option>
+                        <option value="https://library.croneri.co.uk">library.croneri.co.uk</option>
+                        <option value="https://pages.croneri.co.uk">pages.croneri.co.uk</option>
+                        <option value="https://uat--croneri.netlify.app">uat--croneri.netlify.app</option>
+                        <option value="https://www.cronertaxwise.com">www.cronertaxwise.com</option>
+                        <option value="https://www.myviptaxteam.com">www.myviptaxteam.com</option>
+                        <optgroup label="Staging">
+                            <option value="https://corp.staging.ciltdint.co.uk">corp.staging.ciltdint.co.uk</option>
+                            <option value="https://ecpd-learning.staging.ciltdint.co.uk/">ecpd-learning.staging.ciltdint.co.uk/</option>
+                            <option value="https://myvip.staging.ciltdint.co.uk">myvip.staging.ciltdint.co.uk</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label for="customBaseUrl" class="form-label">Or enter a custom URL</label>
+                    <input type="url" class="form-control" id="customBaseUrl" placeholder="https://www.croneri.co.uk">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <button type="button" class="btn btn-outline-success mb-3" id="parseUrlBtn">Populate fields from URL</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="utm_source" class="form-label">utm_source</label>
+                    <input list="utm_source_list" class="form-control" id="utm_source" value="google">
+                    <datalist id="utm_source_list">
+                        <option value="google">
+                        <option value="facebook">
+                        <option value="linkedin">
+                        <option value="newsletter">
+                        <option value="twitter">
+                        <option value="youtube">
+                        <option value="bing">
+                    </datalist>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="utm_medium" class="form-label">utm_medium</label>
+                    <input list="utm_medium_list" class="form-control" id="utm_medium" value="cpc">
+                    <datalist id="utm_medium_list">
+                        <option value="cpc">
+                        <option value="email">
+                        <option value="social">
+                        <option value="banner">
+                        <option value="referral">
+                        <option value="organic">
+                        <option value="display">
+                        <option value="partner">
+                    </datalist>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="utm_campaign" class="form-label">utm_campaign</label>
+                    <input list="utm_campaign_list" class="form-control" id="utm_campaign" value="9999">
+                    <datalist id="utm_campaign_list">
+                        <option value="black-friday">
+                        <option value="cyber-monday">
+                        <option value="christmas">
+                        <option value="new-year">
+                        <option value="discount">
+                        <option value="ebook-download">
+                        <option value="event-invite">
+                        <option value="free-trial">
+                        <option value="lead-nurture">
+                        <option value="newsletter">
+                        <option value="product-launch">
+                        <option value="retargeting">
+                        <option value="upgrade-offer">
+                        <option value="webinar">
+                        <option value="spring-launch">
+                        <option value="spring-offer">
+                        <option value="spring-promo">
+                        <option value="spring-sale">
+                        <option value="summer-launch">
+                        <option value="summer-offer">
+                        <option value="summer-promo">
+                        <option value="summer-sale">
+                        <option value="autumn-launch">
+                        <option value="autumn-offer">
+                        <option value="autumn-promo">
+                        <option value="autumn-sale">
+                        <option value="winter-launch">
+                        <option value="winter-offer">
+                        <option value="winter-promo">
+                        <option value="winter-sale">
+                    </datalist>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="utm_term" class="form-label">utm_term</label>
+                    <input type="text" class="form-control" id="utm_term" placeholder="(optional)">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="utm_content" class="form-label">utm_content</label>
+                    <input type="text" class="form-control" id="utm_content" placeholder="(optional)">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="gclid" class="form-label">gclid</label>
+                    <input type="text" class="form-control" id="gclid" placeholder="(optional)">
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary mb-3" id="generateBtn">Generate UTM Link</button>
+            <div class="mb-3">
+                <label for="resultLink" class="form-label">Generated UTM Link</label>
+                <input type="text" class="form-control" id="resultLink" readonly>
+            </div>
+            <div class="mb-3" id="clickableLinkContainer" style="display:none;">
+                <label class="form-label">Clickable UTM Link</label>
+                <div>
+                    <a href="#" target="_blank" id="clickableLink"></a>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        const paramFields = [
+            'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'
+        ];
+
+        // NATO alphabet words
+        const natoWords = [
+            'alpha','bravo','charlie','delta','echo','foxtrot','golf','hotel','india','juliett',
+            'kilo','lima','mike','november','oscar','papa','quebec','romeo','sierra','tango',
+            'uniform','victor','whiskey','xray','yankee','zulu'
+        ];
+
+        function randomNato() {
+            return natoWords[Math.floor(Math.random() * natoWords.length)];
+        }
+
+        function getUrlParams(url) {
+            try {
+                const urlObj = new URL(url);
+                return Object.fromEntries(urlObj.searchParams.entries());
+            } catch {
+                return {};
+            }
+        }
+
+        function getBaseUrl() {
+            const custom = document.getElementById('customBaseUrl').value.trim();
+            if(custom) return custom.split('?')[0];
+            else return document.getElementById('baseUrlSelect').value;
+        }
+
+        function populateFieldsFromUrl(url) {
+            const params = getUrlParams(url);
+            paramFields.forEach(key => {
+                if(params[key] !== undefined) document.getElementById(key).value = params[key];
+            });
+        }
+
+        document.getElementById('baseUrlSelect').addEventListener('change', function(){
+            document.getElementById('customBaseUrl').value = '';
+        });
+        document.getElementById('customBaseUrl').addEventListener('input', function(){
+            if(this.value.trim()) document.getElementById('baseUrlSelect').selectedIndex = -1;
+        });
+
+        document.getElementById('parseUrlBtn').onclick = function() {
+            let url = document.getElementById('customBaseUrl').value.trim();
+            if(!url) url = document.getElementById('baseUrlSelect').value;
+            if(!url) return;
+            populateFieldsFromUrl(url);
+        };
+
+        document.getElementById('generateBtn').onclick = function() {
+            let baseUrl = getBaseUrl();
+            const resultInput = document.getElementById('resultLink');
+            const clickableContainer = document.getElementById('clickableLinkContainer');
+            const clickableLink = document.getElementById('clickableLink');
+
+            // Check utm_medium and gclid
+            const utm_medium = document.getElementById('utm_medium').value.trim();
+            const gclidField = document.getElementById('gclid');
+            if(utm_medium.toLowerCase() === 'cpc' && !gclidField.value.trim()) {
+                gclidField.value = randomNato();
+            }
+
+            if(!baseUrl) {
+                resultInput.value = 'Please select or enter a base URL.';
+                clickableContainer.style.display = "none";
+                clickableLink.href = "#";
+                clickableLink.textContent = "";
+                return;
+            }
+            const params = [];
+            paramFields.forEach(key => {
+                const val = document.getElementById(key).value.trim();
+                if(val) params.push(`${key}=${encodeURIComponent(val)}`);
+            });
+            const url = baseUrl + (params.length ? '?' + params.join('&') : '');
+
+            resultInput.value = url;
+            if(url !== "Please select or enter a base URL.") {
+                clickableContainer.style.display = "block";
+                clickableLink.href = url;
+                clickableLink.textContent = url;
+            } else {
+                clickableContainer.style.display = "none";
+                clickableLink.href = "#";
+                clickableLink.textContent = "";
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

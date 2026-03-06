@@ -243,7 +243,7 @@ function buildSeoPathName(str) {
 
 function plainTextToHtml(input) {
     
-    console.log(plainTextToHtml);
+    console.log(input);
 
     // Split into sections
     const lines = input.split('\n').map(l => l.trim()).filter(Boolean);
@@ -469,6 +469,8 @@ function eventCreate(){
         cardTextHtml = '<p class="card-text">' + eventText.value + '</p>';
     } else {
         // Show as formatted HTML
+        console.log("Trying to format the eventText:");
+        console.log(eventText.value);
         cardTextHtml = plainTextToHtml(eventText.value);
     }
 
@@ -496,7 +498,7 @@ function eventCreate(){
     cardButton + "\n\t" +
     closediv + "\n" + closediv;
     
-    console.log("\n" + coldiv + "\n\t" + card + "\n\t\t" + cardLink + "\n\t\t" + cardBody + "\n\t\t\t" + cardTitle + "\n\t\t\t" + cardText + "\n\t\t\t" + cardDate + "\n\t\t\t" + closediv + "\n\t\t" + cardButton + "\n\t" + closediv + "\n" + closediv);
+    console.log("\n" + coldiv + "\n\t" + card + "\n\t\t" + cardLink + "\n\t\t" + cardBody + "\n\t\t\t" + cardTitle + "\n\t\t\t" + cardTextHtml + "\n\t\t\t" + cardDate + "\n\t\t\t" + closediv + "\n\t\t" + cardButton + "\n\t" + closediv + "\n" + closediv);
 
 }
 </script>

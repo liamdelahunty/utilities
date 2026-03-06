@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UTM Cross-Subdomain & Marketo Test Plan</title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f9f9f9;
+      color: #222;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    h1, h2 {
+      color: #024;
+    }
+    .domain {
+      font-weight: bold;
+      color: #4058a6;
+    }
+    code {
+      background: #eee;
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+      font-size: 1em;
+    }
+    .note {
+      background: #fffbe6;
+      border-left: 4px solid #ffc107;
+      padding: 0.5em 1em;
+      margin: 1em 0;
+    }
+    .step {
+      margin-bottom: 1.5em;
+    }
+    .test-link {
+      margin-bottom: 0.5em;
+    }
+    .btn-link {
+      white-space: normal;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Utilities home</a></li>
+      <li class="breadcrumb-item"><a href="utm-index.html">UTM utilities</a></li>
+    </ol>
+  </nav>
+
+  <h1 class="mt-4 mb-3">UTM Persistence &amp; Marketo Integration: Cross-Subdomain Test Plan</h1>
+  <div class="mb-4">
+    <p>
+      This page helps you systematically test UTM parameter persistence and first/last touch attribution across
+      <span class="domain">library.croneri.co.uk</span>,
+      <span class="domain">app.croneri.co.uk</span>,
+      <span class="domain">learning.croneri.co.uk</span>, and
+      <span class="domain">www.croneri.co.uk</span>.
+      At the end, you'll submit a Marketo test form and verify the results.
+    </p>
+    <p>
+      <strong>Tip:</strong> Open <kbd>DevTools &gt; Application &gt; Cookies</kbd> and Marketo admin as needed.
+      Use <code>?debug=2</code> in the URL to see debug logs.
+    </p>
+  </div>
+
+  <h2>1. Preparation</h2>
+  <ul>
+    <li>Clear all cookies for <code>.croneri.co.uk</code> in your browser.</li>
+    <li>Open this page in a browser tab that allows cross-subdomain navigation (e.g., Chrome, Edge).</li>
+    <li>Keep developer tools (<kbd>F12</kbd>) open to inspect cookies as you progress.</li>
+  </ul>
+
+  <h2>2. Basic Cookie Persistence Test</h2>
+  <div class="step">
+    <ol class="mb-0">
+      <li class="mb-2">
+        <strong>Visit a subdomain with test UTM parameters:</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-link test-link" href="https://library.croneri.co.uk/?utm_source=testsource&utm_medium=testmedium&utm_campaign=testcampaign&utm_content=step1&utm_term=basic" target="_blank">library.croneri.co.uk<br><small>?utm_source=testsource…</small></a>
+          <a class="btn btn-primary btn-link test-link" href="https://app.croneri.co.uk/?utm_source=testsource&utm_medium=testmedium&utm_campaign=testcampaign&utm_content=step1&utm_term=basic" target="_blank">app.croneri.co.uk<br><small>?utm_source=testsource…</small></a>
+          <a class="btn btn-primary btn-link test-link" href="https://learning.croneri.co.uk/?utm_source=testsource&utm_medium=testmedium&utm_campaign=testcampaign&utm_content=step1&utm_term=basic" target="_blank">learning.croneri.co.uk<br><small>?utm_source=testsource…</small></a>
+        </div>
+      </li>
+      <li class="mb-2">
+        <strong>Check cookies</strong>: In DevTools, ensure cookies like <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_first_ts</code> are set.
+      </li>
+      <li>
+        <strong>Visit other subdomains (no UTM):</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-secondary btn-link test-link" href="https://app.croneri.co.uk/" target="_blank">app.croneri.co.uk</a>
+          <a class="btn btn-secondary btn-link test-link" href="https://learning.croneri.co.uk/" target="_blank">learning.croneri.co.uk</a>
+          <a class="btn btn-secondary btn-link test-link" href="https://www.croneri.co.uk/" target="_blank">www.croneri.co.uk</a>
+        </div>
+        Confirm cookies persist across all subdomains.
+      </li>
+    </ol>
+  </div>
+
+  <h2>3. Cross-Domain Journey Test</h2>
+  <div class="step">
+    <ol class="mb-0">
+      <li class="mb-2">
+        <strong>Start a new journey on a different subdomain with new UTM parameters:</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-link test-link" href="https://learning.croneri.co.uk/?utm_source=linkedin&utm_medium=social&utm_campaign=summer&utm_content=step2&utm_term=marketing" target="_blank">learning.croneri.co.uk<br><small>?utm_source=linkedin…</small></a>
+        </div>
+      </li>
+      <li class="mb-2">
+        <strong>Switch to another subdomain (no UTM):</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-secondary btn-link test-link" href="https://www.croneri.co.uk/" target="_blank">www.croneri.co.uk</a>
+        </div>
+        Check that cookies are unchanged and first-touch values persist.
+      </li>
+      <li>
+        <strong>Trigger another acquisition event (new UTM):</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-link test-link" href="https://app.croneri.co.uk/?utm_source=google&utm_medium=ppc&utm_campaign=autumn&utm_content=step3&utm_term=ads" target="_blank">app.croneri.co.uk<br><small>?utm_source=google…</small></a>
+        </div>
+        Check that <code>_last</code> cookies and <code>utm_last_ts</code> are updated, but first-touch cookies are preserved.
+      </li>
+    </ol>
+  </div>
+
+  <h2>4. Marketo Integration Test</h2>
+  <div class="step">
+    <ol class="mb-0">
+      <li class="mb-2">
+        <strong>Go to the Marketo form page on www.croneri.co.uk:</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-success btn-link test-link" href="https://www.croneri.co.uk/marketo-test-form" target="_blank">www.croneri.co.uk/marketo-test-form</a>
+        </div>
+      </li>
+      <li class="mb-2">
+        <strong>Inspect the form:</strong> Make sure hidden UTM fields (first and last touch) are pre-filled (use DevTools <code>Elements</code> tab if needed).
+      </li>
+      <li class="mb-2">
+        <strong>Submit the form.</strong>
+      </li>
+      <li>
+        <strong>In Marketo:</strong> Check that the lead contains both first and last touch UTM parameters and timestamps. Verify they match your test journey.
+      </li>
+    </ol>
+  </div>
+
+  <h2>5. Edge Cases</h2>
+  <div class="step">
+    <ol class="mb-0">
+      <li class="mb-2">
+        <strong>Session Expiry:</strong> Close your browser (or wait 31+ minutes), revisit any subdomain with new UTM parameters, and confirm a new visit is detected (see <code>visit_number</code> increment).
+      </li>
+      <li>
+        <strong>Referrer-based attribution:</strong> Arrive at a subdomain from a Google search (or other external referrer) without UTM parameters and check that referrer-based fields are set.
+      </li>
+    </ol>
+  </div>
+
+  <h2>6. Success Criteria</h2>
+  <ul>
+    <li>UTM cookies are set (first-touch) and persist across all subdomains.</li>
+    <li>Last-touch cookies update only on acquisition events.</li>
+    <li>Cookies are accessible from all subdomains.</li>
+    <li>Marketo receives accurate first and last touch UTM values and timestamps on form submission.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Note:</strong> If any values are missing or inconsistent, check the cookie domain attribute, session expiry, or form field mapping in Marketo.
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle (if needed, for dropdowns etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

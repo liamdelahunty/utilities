@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+  <meta charset="UTF-8">
+  <title>SEO Friendly Filename Generator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script>
+
+    function generateSeoFilename(e) {
+      e.preventDefault();
+      const input = document.getElementById("inputString").value;
+      document.getElementById("result").value = processString(input);
+    }
+
+    function processString(input) {
+      const { protocolDomain, pathPart } = parseUrl(input.trim());
+      const { processedPath, extension } = extractExtension(pathPart);
+      const slug = slugify(processedPath);
+
+      const finalPath = slug && extension ? `${slug}${extension}` : slug || extension;
+
+      return protocolDomain ? `${protocolDomain}/${finalPath}` : finalPath;
+    }
+
+    function parseUrl(input) {
+      const urlMatch = input.match(/^(https?:\/\/[^\/]+)(\/.*)?$/);
+      return {
+        protocolDomain: urlMatch ? urlMatch[1] : '',
+        pathPart: urlMatch ? (urlMatch[2] || '') : input,
+      };
+    }
+
+    function extractExtension(path) {
+      const lastSlash = path.lastIndexOf('/');
+      const lastSegment = path.slice(lastSlash + 1);
+      const extMatch = lastSegment.match(/(.*?)(\.[a-zA-Z0-9]+)$/);
+
+      if (extMatch) {
+        const processedPath = (lastSlash !== -1 ? path.slice(0, lastSlash + 1) : '') + extMatch[1];
+        return { processedPath, extension: extMatch[2].toLowerCase() };
+      }
+      return { processedPath: path, extension: '' };
+    }
+
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9\/-]/g, '-')
+        .replace(/-+/g, '-')
+        .split('/')
+        .map(seg => seg.replace(/^-+|-+$/g, ''))
+        .filter(Boolean)
+        .join('/')
+        .replace(/\/{2,}/g, '/');
+    }
+  </script>
+</head>
+<body class="bg-light">
+  <div class="container py-5 bg-white">
+
+  <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Utilities home</a></li>
+      </ol>
+  </nav>
+
+    <div class="row">
+      <div class="col-lg-6 col-md-12 mt-4 mt-lg-0">
+        <h1 class="mb-4">SEO Friendly Filename &amp; URL Generator</h1>
+
+        <form onsubmit="generateSeoFilename(event)">
+          <div class="mb-3">
+            <label for="inputString" class="form-label">Input String or URL</label>
+            <input type="text" class="form-control" id="inputString" placeholder="Enter your title, phrase, or full URL" required>
+          </div>
+          <button type="submit" class="btn btn-primary mb-3">Generate</button>
+          <div class="mb-3">
+            <label for="result" class="form-label">SEO Friendly Output</label>
+            <input type="text" class="form-control" id="result" readonly>
+          </div>
+        </form>
+
+        <div class="row">
+          <div class="col px-5">
+            <code>
+              for f in *; do n=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]' | \<br>
+              sed -E 's/[ _]+/-/g; s/[^a-z0-9.-]+/-/g; s/-+/-/g; s/^-|-$//g'); \<br>
+              [ "$f" != "$n" ] && mv -i -- "$f" "$n"; done
+            </code>
+          </div>
+        </div>      
+      </div>
+
+      <div class="col-lg-6 col-md-12 mt-4 mt-lg-0">
+        <div class="card">
+          <div class="card-header">
+            SEO-Friendly Filenames Guide
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">
+                <strong>Use keywords</strong>
+                <br>
+                Include concise, relevant keywords that describe the content (e.g., <code>digital-marketing-strategies.pdf</code>).
+              </li>
+              <li class="list-group-item">
+                <strong>Hyphens-for-separation</strong>
+                <br>
+                Use hyphens (<code>-</code>) to separate words, not underscores. Hyphens are better recognized by search engines (<code>seo-tips-guide.html</code>).
+              </li>
+              <li class="list-group-item">
+                <strong>Lowercase letters</strong>
+                <br>
+                Always use lowercase letters to avoid duplicate files and ensure consistency (<code>about-us.jpg</code>).
+              </li>
+              <li class="list-group-item">
+                <strong>Avoid ambiguous terms</strong>
+                <br>
+                Do not use unclear words like "new", "latest", "final", or "update". Make filenames explicit and timeless.
+              </li>
+              <li class="list-group-item">
+                <strong>Dates in yyyy-mm-dd or yyyy-mm</strong>
+                <br>
+                If dates are needed, use <code>yyyy-mm-dd</code> or <code>yyyy-mm</code> format (e.g., <code>report-2025-06.pdf</code>).
+                <ul>
+                  <li>This format sorts files chronologically, is internationally understood, and avoids confusion.</li>
+                  <li>Avoid <code>dd-mm-yyyy</code> or month names (<code>Feb</code>, <code>Mar</code>) as these are ambiguous and not universally recognized.</li>
+                </ul>
+              </li>
+              <li class="list-group-item">
+                <strong>Describe content clearly</strong>
+                <br>
+                Make filenames descriptive so users and search engines immediately know what to expect (<code>pricing-plans-comparison.pdf</code>).
+              </li>
+              <li class="list-group-item">
+                <strong>Keep it short</strong>
+                <br>
+                Use as few words as necessary while still being descriptive (<code>brand-guidelines.pdf</code>).
+              </li>
+              <li class="list-group-item">
+                <strong>Avoid special characters</strong>
+                <br>
+                Do not use spaces, special symbols, or punctuation except for hyphens. Use only letters, numbers, and hyphens (<code>case-study-results.pdf</code>).
+              </li>
+            </ul>
+
+            <hr>
+            <p><b>Best Practices:</b></p>
+            <ul>
+              <li>Organise files into logical folders that reflect your site’s information architecture.</li>
+              <li>Use consistent naming conventions across your website.</li>
+              <li>Update filenames only when content fundamentally changes, not for small updates.</li>
+            </ul>
+            <p><b>External:</b></p>
+            <ul>
+              <li><a href="https://developers.google.com/search/docs/crawling-indexing/url-structure" target="_blank">Google: URL structure guidelines</a></li>
+              <li><a href="https://ahrefs.com/blog/seo-friendly-url/" target="_blank">Ahrefs: How to Create SEO-Friendly URLs</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+  // Hide the local breadcrumb unless running locally
+    if (!window.location.href.startsWith("file:///")) {
+      document.getElementById("local-breadcrumb").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

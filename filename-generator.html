@@ -101,6 +101,16 @@
             <input type="text" class="form-control" id="result" readonly>
           </div>
         </form>
+
+        <div class="row">
+          <div class="col px-5">
+            <code>
+              for f in *; do n=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]' | \<br>
+              sed -E 's/[ _]+/-/g; s/[^a-z0-9.-]+/-/g; s/-+/-/g; s/^-|-$//g'); \<br>
+              [ "$f" != "$n" ] && mv -i -- "$f" "$n"; done
+            </code>
+          </div>
+        </div>      
       </div>
 
       <div class="col-lg-6 col-md-12 mt-4 mt-lg-0">
